@@ -2,7 +2,7 @@
 title: Phase 2 - Detection & Analysis
 type: process
 status: development
-last_updated: 2026-11-13
+last_updated: 2026-11-20
 license: Apache-2.0
 ---
 
@@ -170,11 +170,15 @@ Otherwise promote — including when there is no observation at all: an alert th
 
 The default is False Positive because a detection that fired on activity no named authorization explains needs the tuning ticket. A False Positive raises a `tuning` ticket to Phase 1; a Benign close raises an `exception` ticket — the Knowledge Base entry it proposes, so that the next occurrence is explained by the Knowledge Base itself — unless the statement it rested on is already a Knowledge Base object ([Case Schema §2](../02-Taxonomy/case_schema.md#2-ocsf-fields-used-by-the-framework)). The executor proposes; a person confirms.
 
+**Confidence of a Close.** Each alert is explained at the confidence of the strongest Benign observation covering it. The Close takes the lowest of these.
+
 **Confidence leaving triage.** Start from the strongest alert's confidence; raise one level when the Case aggregates independent alerts of different types or techniques, or holds two or more independent Malicious observations beyond them; lower one level when Benign observations exist but do not close the Case. High at triage is legitimate and authorizes nothing by itself: autonomous action keys on the confidence Investigation resolves.
 
 *   **Checklist — can I explain *why* this is suspicious?** If you cannot articulate, in one sentence and with evidence, why the activity is suspicious, you are missing context: gather more. Do not promote out of fear, and do not close prematurely to clear the queue.
 
 > **Example — a Case that closes at triage.** Identity alert "OAuth app consent / token-session theft", tool confidence Medium → `Malicious (Medium)`, weight 2. Observations: the user is in Marketing (context); the consented app is on the sanctioned list in the SOC Knowledge Base, onboarded last week → `Benign (High)`, 3; the same consent is seen for six colleagues the same morning → `Benign (Medium)`, 2; the publisher domain is four years old with a clean reputation → `Benign (Low)`, 1. No Malicious observation beyond the alert; the Benign observations covering it sum to 6 > 2 (and one of them explains it outright). **Close as Benign Positive**, confidence High.
+>
+> **Example — a Close is as sure as its weakest explanation.** Two alerts on one workstation. "Persistence mechanism created", tool confidence High → `Malicious (High)`, 3: the scheduled task matches a sanctioned administrative task in the SOC Knowledge Base, same target and parameters → `Benign (High)`, 3, which covers it. "Ingress tool transfer", severity Medium → `Malicious (Medium)`, 2: a browser fetched the file → `Benign (Low)`, 1, from a well-known vendor's site → `Benign (Medium)`, 2; together 3 > 2, so it is covered. Nothing stands beyond the alerts: **Close as Benign Positive**. The first alert is explained at High, the second at Medium: the Close carries confidence **Medium**.
 >
 > **Example — the source blocked it, and the Case still promotes.** Endpoint alert "Malware / loader execution", tool confidence High → `Malicious (High)`, 3. The detection asserts `T1204 (User Execution)` and `T1059 (Command and Scripting Interpreter)`, names the threat as a known loader family, was raised by a signature rather than a behavioral rule, and reports the file **quarantined** and the process **terminated**. Its recommended actions are a full scan of the device and a check for the same file elsewhere. Triage runs both, and neither bears on the side: a clean scan says no *other* malware is on the device and the file being on no other device bounds the blast radius — both are **context**, because neither is consistent with the activity having been authorized or the detection having misfired (§2.4). Two checks the block does not answer remain: the file was written by the mail client twenty minutes earlier, from an attachment no email alert fired on → `Malicious (Medium)`, 2, and the user opened it. Nothing weighs on the Benign side at all, and a Malicious observation stands beyond the Alert. **Promote** — quarantining the payload closed the execution, not the delivery, and the unexamined mail path is the Case. The quarantine and the termination are recorded as actions of the Case, so Response is not asked to contain what is already contained.
 >
