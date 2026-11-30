@@ -34,9 +34,9 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 ### Changed
 
 - **03-Processes:** each verdict's confidence comes from the observations that decide it. A True
-  Positive takes the highest confidence of the Malicious observations not covered; a Benign close
-  takes the weakest explanation its Medium and High Malicious observations need, and a triage Close the
-  weakest explanation of its alerts. Malicious is proven only by what the Benign explanation leaves
+  Positive takes the highest confidence of the Malicious observations not covered; a Close is as sure
+  as its least explained alert, and a Benign close as its least explained Medium or High Malicious
+  observation. Malicious is proven only by what the Benign explanation leaves
   standing, and Investigation covers an observation as triage covers an alert. A Case that neither side
   proves investigates the entities its standing observations bring before going On Hold.
 - **03-Processes:** Post-Incident Activity §1 makes the review mandatory for High and Critical
