@@ -1,7 +1,7 @@
 ---
 title: 10-Supply-Chain Compromise Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-10
 mitre_ttps:
@@ -67,7 +67,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-10, when the Case concerns a component or build, exposure confirmation (Query 1) is recorded even on a Benign resolution, since it gates the component observations; when the Case concerns a provider's access, Query 5 is recorded; and, where the organization redistributes the affected software, the customer-notification decision is recorded.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-10, when the Case concerns a component or build, exposure confirmation (Query 1) is recorded even on a Benign resolution, since it gates the component observations; when the Case concerns a provider's access, Query 5 is recorded; and, where the organization redistributes the affected software, the customer-notification decision is recorded.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   When the Case concerns a component or build: the Incident declared or acted on before Query 1 confirms the affected component and version are deployed.

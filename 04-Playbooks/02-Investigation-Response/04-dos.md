@@ -1,7 +1,7 @@
 ---
 title: 04-Denial of Service Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-04
 mitre_ttps:
@@ -60,7 +60,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-04, the duration of the impact against the service's availability objective is recorded (it feeds the regulatory notification), mitigations are lifted in stages with resumption monitored at each step, and the capacity and response postmortem is fed back to Post-Incident Activity before closure.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-04, the duration of the impact against the service's availability objective is recorded (it feeds the regulatory notification), mitigations are lifted in stages with resumption monitored at each step, and the capacity and response postmortem is fed back to Post-Incident Activity before closure.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   A Benign close without Query 3 or Query 6 executed.

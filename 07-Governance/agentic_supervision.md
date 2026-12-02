@@ -2,7 +2,7 @@
 title: Agentic Supervision
 type: process
 status: draft
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 ---
 
@@ -39,6 +39,6 @@ Two signals show that a playbook no longer fits the environment: approvers consi
 
 Automation and agents close Cases and apply containment without approval only under a grant the SOC Manager gives and keeps under review with the sampling of §2. A grant to apply containment may be limited to actions up to a given impact, by action or by time window ([Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment)). A grant is withdrawn whole or for part of its scope.
 
-*   **Scope.** The grant to close Cases **SHOULD** cover a Case whose scope includes a [critical entity](../01-Foundation/definitions.md#critical-entity) only when its closing verdict, a near miss included, is at High confidence (the key word as [Playbook Architecture §1](../04-Playbooks/playbook_architecture.md#1-conformance--normative-keywords) defines it). Outside the grant the executor proposes the closure and a person decides. An organization may narrow the grant further, by entity class (for example the entities its access control depends on) as by alert type.
+*   **Scope.** The grant to close Cases **SHOULD** cover a Case whose scope includes a [critical entity](../01-Foundation/definitions.md#critical-entity) only when its closing verdict, a near miss included, is at High confidence. Outside the grant the executor proposes the closure and a person decides. An organization may narrow the grant further, by entity class (for example the entities its access control depends on) as by alert type.
 *   **Entry: shadow mode.** Before the grant, the executor runs against live traffic without acting — its verdicts are recorded and compared with the human verdicts on the same Cases over a defined sample. The agreement rate is the entry bar; it measures conformity to human judgment, not ground truth, so the sampling of §2 remains the standing control after the grant. Agreement rates published by vendors are measured on their own baselines; they count only once reproduced on the organization's alert mix.
 *   **Withdrawal.** The grant is withdrawn, for the executor or for an alert type, when its Observed Triage Recall or Observed Verdict Recall for that executor or alert type ([Operational Metrics §5.5](../05-Metrics/operational_metrics.md)) falls below the organization's threshold; the executor then proposes, and a human decides, until the grant is restored through shadow mode.

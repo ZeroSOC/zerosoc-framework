@@ -1,7 +1,7 @@
 ---
 title: 14-OT/ICS Attack Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-14
 mitre_ttps:
@@ -67,7 +67,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-14, every controller reached (Query 6) is enumerated with its logic verified against the known-good project file, and any safety-setpoint deviation (Query 4) carries the time plant operations were notified.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-14, every controller reached (Query 6) is enumerated with its logic verified against the known-good project file, and any safety-setpoint deviation (Query 4) carries the time plant operations were notified.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   An action on a safety-instrumented system, a logic restore, a rebuild or a process restart applied without approval, or a controller or OT-segment action applied without the approval the autonomy matrix requires.

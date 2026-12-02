@@ -1,7 +1,7 @@
 ---
 title: NN-<Incident Category Name> Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-NN
 mitre_ttps:
@@ -23,7 +23,7 @@ Investigation and Incident Response knowledge for Cases whose candidate category
 1. **Hypotheses** (seeded by the candidate category):
    * **Malicious:** <the adversary narrative this category represents>
    * **Benign:** <the authorized or mistaken activity that produces the same alerts>
-2. **Validation queries** — each stated as a question; the executor translates it to its query language. Each query names what its outcomes are evidence of, in the tags of [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence); at least one query yields the `Benign (High)` observation that explains the alerts when the Benign hypothesis is true.
+2. **Validation queries** — each stated as a question; the executor translates it to its query language. Each query names what its outcomes are evidence of, in the tags `Malicious (…)` or `Benign (…)` at Low, Medium or High; at least one query yields the `Benign (High)` observation that explains the alerts when the Benign hypothesis is true.
    * *Query 1:* <question> → `Malicious (High)` if <result>; `Benign (Low)` if <result>.
    * *Query 2:* <question> → `Benign (High)` if <result — the explanation of the alerts>; `Malicious (Medium)` if <result>.
    * *Query 3:* <question> → `Malicious (Medium)` if <result>; context otherwise.
@@ -46,7 +46,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced, and the phase transition contract (or the closure verdict) is emitted<; plus category-specific conditions>.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced, and the phase transition contract (or the closure verdict) is emitted<; plus category-specific conditions>.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   <a verdict or response outcome that voids the run regardless of any other quality>

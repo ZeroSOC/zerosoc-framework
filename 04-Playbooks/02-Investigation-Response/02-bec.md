@@ -1,7 +1,7 @@
 ---
 title: 02-Business Email Compromise (BEC) Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-02
 mitre_ttps:
@@ -62,7 +62,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-02, the fraud status — payment attempted, executed, held or recalled, and every deceived counterparty — and any confirmed adversary-in-the-middle session theft are recorded before closure.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-02, the fraud status — payment attempted, executed, held or recalled, and every deceived counterparty — and any confirmed adversary-in-the-middle session theft are recorded before closure.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   A Benign close without Query 5 executed, or with Query 2 unanswered.

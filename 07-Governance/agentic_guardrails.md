@@ -2,7 +2,7 @@
 title: Agentic Governance & Guardrail Protocols
 type: policy
 status: draft
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 ---
 
@@ -39,7 +39,7 @@ Enrichment frequently sends data to public or third-party analysis services. To 
 Inference spend is an operational resource like privilege or egress, and it is governed the same way: metered, budgeted and bounded. Agents are the metered executor class; deterministic automation reports zero token cost by definition ([Operational Metrics §7.2](../05-Metrics/operational_metrics.md)).
 
 *   **Metering:** every model invocation records its input and output token counts, the model identifier and the Case that drove it — the §1 auditability rule extended from API calls to inference spend. Attribute names follow the OpenTelemetry GenAI semantic conventions, adopted provisionally while that specification remains in Development status.
-*   **Per-Case budget:** every Case carries a token budget scaled by severity; the values are an organization policy knob — the framework fixes the mechanism, not the numbers. Budget exhaustion is not a failure, and the Case stays with its assignee: the executor applies the resolution rule of [Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence) to the evidence at hand — at Triage, the decision of [§1.5](../03-Processes/02-detection_and_analysis.md#15-triage-decision) — and records the spend and the state reached in the Note.
+*   **Per-Case budget:** every Case carries a token budget scaled by severity; the values are an organization policy knob — the framework fixes the mechanism, not the numbers. Budget exhaustion is not a failure, and the Case stays with its assignee: the executor decides on the evidence at hand — at Triage it closes or promotes, at Investigation it resolves the hypotheses — and records the spend and the state reached in the Note.
 *   **Per-action runaway ceiling:** independent of the Case budget, a per-action token ceiling bounds any single reasoning loop. Repeated identical tool calls or self-invocations trip the ceiling early: a runaway loop is recognized by its shape, not only by its cumulative bill. The value is an organization policy knob.
 *   **Deterministic first:** a check resolvable by a query or a rule is executed as a query or rule, never as a model call — the enforcement of the manifest's [deterministic-first principle](../01-Foundation/framework_manifest.md#executor-neutrality-and-human-readability) and of the zero-token boundary rule in [Operational Metrics §7.2](../05-Metrics/operational_metrics.md).
 *   **Feed to metrics:** these metering records are the sole input to the Token Economics metrics ([Operational Metrics §7](../05-Metrics/operational_metrics.md)). Estimated or sampled spend is not conformant: measurement is a by-product of this guardrail, never a parallel bookkeeping.

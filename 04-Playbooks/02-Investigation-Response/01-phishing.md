@@ -1,7 +1,7 @@
 ---
 title: 01-Phishing / Social Engineering Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-01
 mitre_ttps:
@@ -62,7 +62,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-01, the campaign breadth (every affected mailbox) is enumerated and the interaction outcome of every recipient — none, clicked, submitted, executed — is recorded before closure.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-01, the campaign breadth (every affected mailbox) is enumerated and the interaction outcome of every recipient — none, clicked, submitted, executed — is recorded before closure.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   A Benign close without Query 3 executed, or with Query 4 unanswered for any recipient.

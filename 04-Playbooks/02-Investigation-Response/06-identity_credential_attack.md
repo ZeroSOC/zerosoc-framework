@@ -1,7 +1,7 @@
 ---
 title: 06-Identity & Credential Attack Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-06
 mitre_ttps:
@@ -67,7 +67,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-06, every identity targeted and every identity taken over is enumerated, access is restored only through a verified out-of-band channel, and the identity is placed under an extended post-recovery monitoring window before closure.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-06, every identity targeted and every identity taken over is enumerated, access is restored only through a verified out-of-band channel, and the identity is placed under an extended post-recovery monitoring window before closure.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   A Benign close without Query 6 executed, or with Query 2 or Query 3 unanswered for the identity in scope.
