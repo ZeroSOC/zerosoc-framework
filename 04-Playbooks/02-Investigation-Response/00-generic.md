@@ -1,7 +1,7 @@
 ---
 title: 00-Generic Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: ANY
 mitre_ttps: []   # catch-all: selected when no category playbook applies
@@ -53,7 +53,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for the catch-all, every query added beyond the listed ones is recorded with its tag, and where the techniques cluster into a specialized Incident Category, the Note records the re-classification target and the evidence that triggered it.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for the catch-all, every query added beyond the listed ones is recorded with its tag, and where the techniques cluster into a specialized Incident Category, the Note records the re-classification target and the evidence that triggered it.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   A Benign close without Query 1 executed, or with Query 3 unanswered for any external indicator in scope.

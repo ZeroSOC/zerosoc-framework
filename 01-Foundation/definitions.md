@@ -2,7 +2,7 @@
 title: Definitions
 type: concept
 status: development
-last_updated: 2026-11-18
+last_updated: 2026-12-02
 license: Apache-2.0
 ---
 
@@ -142,7 +142,7 @@ A Case where the detection tool worked exactly as intended and correctly identif
 
 ### Duplicate
 A Case closed because its activity, root cause and threat vector are already handled by an open master Case, and the recurrence adds neither risk nor evidence to it.
-*   **Context:** Permitted at triage or during investigation only after the validation criteria of [Detection & Analysis §1.5](../03-Processes/02-detection_and_analysis.md#15-triage-decision) are met — matching core entities, overlapping timeline, an active assignee on the master Case, evidence merged — and never on the strength of a shared rule name, a different affected entity, or a recurrence long after the prior Case was resolved.
+*   **Context:** Permitted at triage or during investigation only after its validation criteria are met — matching core entities, overlapping timeline, an active assignee on the master Case, evidence merged — and never on the strength of a shared rule name, a different affected entity, or a recurrence long after the prior Case was resolved.
 *   **OCSF `verdict_id`:** `10` (Duplicate). The closing Note records the master Case identifier.
 
 ### Insufficient Data

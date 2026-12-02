@@ -2,7 +2,7 @@
 title: Phase 3 - Incident Response
 type: process
 status: draft
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 ---
 
@@ -115,7 +115,7 @@ The approver is an organization policy knob that follows the action's impact, e.
 
 ## 3. Eradication
 
-Eradication removes the threat actor and every foothold from the environment. An eradication or recovery action that destroys what the organization holds requires approval, requested as §2.1 states. The executor:
+Eradication removes the threat actor and every foothold from the environment. An eradication or recovery action that destroys what the organization holds requires approval before it runs. The executor:
 
 *   **Verifies containment first:** confirms, from the telemetry of the affected entities, that the contained activity has stopped — no lateral movement from the isolated hosts, no traffic to the blocked command-and-control infrastructure, no successful authentication by the disabled identities. Containment that has not held is corrected before eradication starts.
 *   **Removes artifacts and persistence:** deletes malicious files and scripts, terminates rogue processes, and removes the persistence mechanisms the timeline identified (scheduled tasks, registry entries, services, web shells, mailbox rules, added credentials or OAuth grants).

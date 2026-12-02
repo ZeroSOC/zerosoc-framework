@@ -2,7 +2,7 @@
 title: Phase 4 - Post-Incident Activity
 type: process
 status: draft
-last_updated: 2026-11-18
+last_updated: 2026-12-02
 license: Apache-2.0
 ---
 
@@ -90,4 +90,4 @@ Action items are tracked to closure within a deadline set by their risk. The ban
 
 ## 6. Closing the Case
 
-The Case is closed (`status_id` Closed, G7) when the review has been held and its action items recorded, or when §1 requires no review. The action items keep their own deadlines (§5) and do not hold the Case open.
+The Case is closed (`status_id` Closed, G7) when the review has been held and its action items recorded, or when the Incident needs no review of its own. The action items keep their own deadlines (§5) and do not hold the Case open.

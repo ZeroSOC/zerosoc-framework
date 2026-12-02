@@ -2,7 +2,7 @@
 title: Case Schema
 type: concept
 status: draft
-last_updated: 2026-11-18
+last_updated: 2026-12-02
 license: Apache-2.0
 ---
 
@@ -146,9 +146,9 @@ What belongs there is **what the source states and neither OCSF nor the framewor
 
 - Anything OCSF or the framework already carries. The severity, the status, the techniques, the entities and the evidence are mappings, not extensions, and a Case that carries them twice has two answers to the same question. Where a source's value differs from the framework's — its own severity against the one the executor assessed — the native carrier for that difference is `vendor_attributes` (§2), not a second copy under the source's key.
 - Anything an executor produced. The extension is the source's own record; what the work on the Case produced is the Case's own, below.
-- Raw telemetry, message bodies, file content. The extension is not a loophole for the evidence rule of §3: relevance bounds what a Case holds, wherever it is held.
+- Raw telemetry, message bodies, file content. The extension is not a loophole: relevance bounds what a Case holds, wherever it is held.
 
-A framework field is what the **framework** needs and OCSF does not carry ([§4](#4-framework-fields), under `zerosoc`). A source extension is what **one source** states and nothing else has a home for. The two are not interchangeable: a concept every source has belongs in neither — it belongs in OCSF, or in a framework field once the search of §4 has been made.
+A framework field is what the **framework** needs and OCSF does not carry ([§4](#4-framework-fields), under `zerosoc`). A source extension is what **one source** states and nothing else has a home for. The two are not interchangeable: a concept every source has belongs in neither — it belongs in OCSF, or in a framework field once the current OCSF release has been searched for it.
 
 ## 5. Events the Case References
 

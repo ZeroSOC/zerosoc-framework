@@ -1,7 +1,7 @@
 ---
 title: 08-Infrastructure Compromise Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-08
 mitre_ttps:
@@ -62,7 +62,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 *   Isolate the management subnet or VLAN, or change its routing: an action on a network segment.
 
 ### Eradication
-*   Edge device: reflash the vendor's known-good firmware and restore the golden configuration; patch the exploited vulnerability. Where an implanted or modified image is suspected, preserve the running image for forensic analysis per [Detection & Analysis §3.3](../../03-Processes/02-detection_and_analysis.md#33-evidence-preservation--chain-of-custody) before reflashing.
+*   Edge device: reflash the vendor's known-good firmware and restore the golden configuration; patch the exploited vulnerability. Where an implanted or modified image is suspected, preserve the running image, write-once and tamper-proof, for forensic analysis before reflashing.
 *   Core infrastructure: remove the persistence found — added privileged-group members, scheduled tasks, altered authentication modules, rogue trusts, host keys, hypervisor accounts, changed backup jobs — and patch the exploited vulnerability. Rebuilding a domain controller, hypervisor or server from a known-good image — **requires approval**.
 *   Rotate every secret, key and certificate the system held. For identity infrastructure, rotate the directory's key material — the ticket-granting key twice, per its standard rotation, which invalidates every ticket in the domain — **requires approval** — and the credentials of every identity the compromised infrastructure could have exposed; a reset of many identities at once — **requires approval**.
 
@@ -75,7 +75,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-08, the integrity check of Query 3 is recorded before closure even when the Case resolved on other queries, and, for core infrastructure, the trust exposed — which secrets, identities, images and backups the system held — is enumerated.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-08, the integrity check of Query 3 is recorded before closure even when the Case resolved on other queries, and, for core infrastructure, the trust exposed — which secrets, identities, images and backups the system held — is enumerated.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   A Benign close without Query 2 and Query 5 executed, or with Query 3 unrecorded.

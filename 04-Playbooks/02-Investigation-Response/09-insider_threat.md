@@ -1,7 +1,7 @@
 ---
 title: 09-Insider Threat & Privilege Misuse Investigation & Response
 type: playbook
-last_updated: 2026-11-13
+last_updated: 2026-12-02
 license: Apache-2.0
 incident_category: IC-09
 mitre_ttps:
@@ -26,7 +26,7 @@ status: draft
 
 Investigation and Incident Response knowledge for Cases whose candidate category is `IC-09 Insider Threat & Privilege Misuse` — an authorized user abusing access, whether malicious, negligent or a compromised insider. Consumes the Triage → Investigation phase transition contract ([Playbook Architecture §5](../playbook_architecture.md#5-phase-transition-contracts)). The method — verify or retract the triage observations, run the queries, resolve by score and coverage — is [Detection & Analysis §2](../../03-Processes/02-detection_and_analysis.md#2-phase-2b--investigation); the containment autonomy matrix is [Incident Response §2.1](../../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment). Hypotheses and queries are indicative, not exhaustive.
 
-The actor here is *authorized*: technical evidence alone rarely resolves intent, and the investigation is legally sensitive from the first query. Evidence handling meets the chain-of-custody standard of [Detection & Analysis §3.3](../../03-Processes/02-detection_and_analysis.md#33-evidence-preservation--chain-of-custody) from the outset, not only after an Incident is declared, and every action visible to the subject is sequenced with HR and Legal, who own interviews, suspension and the use of evidence under employee-privacy, works-council and data-protection constraints.
+The actor here is *authorized*: technical evidence alone rarely resolves intent, and the investigation is legally sensitive from the first query. Evidence is kept write-once and tamper-proof, with a timestamped audit trail of every query, from the outset, not only after an Incident is declared, and every action visible to the subject is sequenced with HR and Legal, who own interviews, suspension and the use of evidence under employee-privacy, works-council and data-protection constraints.
 
 ## Investigation
 
@@ -49,7 +49,7 @@ The actor here is *authorized*: technical evidence alone rarely resolves intent,
 Once the Malicious hypothesis is proven and the activity reached the environment ([Detection & Analysis §2.5](../../03-Processes/02-detection_and_analysis.md#25-incident-confirmation)), the Case is an `IC-09 (Insider Threat & Privilege Misuse)` Incident. Containment actions are applied under the autonomy matrix of Incident Response §2.1, which decides from the Case's confidence, the Incident's Impact and the action's own impact whether each requires approval; an eradication or recovery action marked **requires approval** destroys what the organization holds, or resets credentials beyond the confirmed scope.
 
 ### Containment
-*   Snapshot and preserve the evidence per [Detection & Analysis §3.3](../../03-Processes/02-detection_and_analysis.md#33-evidence-preservation--chain-of-custody) before any action visible to the subject; where the subject holds administrative access, preserve first the logs and audit trails the subject could alter.
+*   Snapshot the evidence into a write-once, tamper-proof store before any action visible to the subject; where the subject holds administrative access, preserve first the logs and audit trails the subject could alter.
 *   Quietly restrict the specific access paths and egress channels involved — block the personal-cloud destination, disable writes to removable media, hold outbound mail to the personal address (reversed by removing the rules); prefer controls the subject does not see.
 *   Suspending the subject's sessions or disabling the identity stops one person's service and is visible to the subject: apply it when data is leaving at that moment; otherwise sequence it with HR and Legal. For a service identity the subject administers, the service that runs under it decides the impact.
 
@@ -65,7 +65,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Completion Criteria & Critical Failures
 
-**Complete when:** the Case is resolved per [Detection & Analysis §2.4](../../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence), the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-09, chain-of-custody evidence handling is confirmed from the first query onward, and every employee-facing action is recorded with the HR and Legal direction it was taken under.
+**Complete when:** the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted; for IC-09, chain-of-custody evidence handling is confirmed from the first query onward, and every employee-facing action is recorded with the HR and Legal direction it was taken under.
 
 **Critical failures** (auto-fail conditions for [QA sampling](../../07-Governance/agentic_supervision.md)):
 *   Any employee-facing action — interview, suspension, visible access change — taken without HR and Legal direction, except the session suspension or identity disablement applied while data is leaving at that moment (Containment), which is recorded in the Case timeline and reported to HR and Legal at once.
