@@ -2,7 +2,7 @@
 title: Phase 2 - Detection & Analysis
 type: process
 status: development
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 license: Apache-2.0
 ---
 
@@ -163,12 +163,7 @@ One it runs produces an Observation like any other check, tagged on the evidence
 
 Otherwise promote — including when there is no observation at all: an alert that enrichment could neither explain nor corroborate is an unexplained alert, and Investigation, not Triage, resolves ambiguity. If a required data source was unavailable, that is a Visibility Gap (§1.6), recorded as such.
 
-**Which verdict a Close carries.** Each Benign observation that covers an alert names the playbook condition it matched, from the alert type's two lists ([Playbook Architecture §4](../04-Playbooks/playbook_architecture.md#4-playbook-templates-mandatory-sections)): a **False Positive condition** is activity that is not what the detection's description says it fires on — the detection misfired; a **Benign condition** is that activity, authorized. The observation names the condition; which list it is in decides the verdict:
-
-*   **Benign (`5`)** when the covering observation of the highest confidence names a Benign condition.
-*   **False Positive (`1`)** otherwise: the conditions named are False Positive ones, both kinds are named at the same confidence, or no observation names a condition at all.
-
-The default is False Positive because a detection that fired on activity no named authorization explains needs the tuning ticket. A False Positive raises a `tuning` ticket to Phase 1; a Benign close raises an `exception` ticket — the Knowledge Base entry it proposes, so that the next occurrence is explained by the Knowledge Base itself — unless the statement it rested on is already a Knowledge Base object ([Case Schema §2](../02-Taxonomy/case_schema.md#2-ocsf-fields-used-by-the-framework)). The executor proposes; a person confirms.
+**Which verdict a Close carries.** Benign (`5`) when what explains an alert is an authorization: a statement, which the Case cites, by whoever is accountable for the activity. False Positive (`1`) otherwise: the detection misfired, on activity that is not what its description says it fires on. The playbook's Benign and False Positive conditions are examples of each. A False Positive raises a `tuning` ticket to Phase 1; a Benign close raises an `exception` ticket — the Knowledge Base entry it proposes, so that the next occurrence is explained by the Knowledge Base itself — unless the statement it rested on is already a Knowledge Base object ([Case Schema §2](../02-Taxonomy/case_schema.md#2-ocsf-fields-used-by-the-framework)). The executor proposes; a person confirms.
 
 **Confidence of a Close.** A Close is as sure as its least explained alert: the confidence of the strongest Benign observation covering that alert, raised one level when two or more independent Benign observations at Medium or High cover it.
 
@@ -257,7 +252,7 @@ Every observation — an alert, a tagged Triage Note Observation (§1.6) or a qu
 
 **Resolution.**
 
-1. **Malicious is proven** when the Malicious observations neither retracted nor covered (point 2) score **3 or more**, and at least one of them is an alert at High confidence or an observation **beyond the alerts**: what a check, a query or a closer reading of the evidence returned. An observation that only restates an alert counts as that alert. Alerts at Medium or Low confidence never prove Malicious on their own: they are what triage could not explain, and an investigation that could not check them has not resolved them. Such a Case is *neither proven*.
+1. **Malicious is proven** when the Malicious observations neither retracted nor covered (point 2) score **3 or more**, and at least one of them is an alert at High confidence or an observation **beyond the alerts**: what a check, a query or a closer reading of the evidence returned. An observation that only restates an alert counts as that alert, whatever it is tagged. Alerts at Medium or Low confidence never prove Malicious on their own: they are what triage could not explain, and an investigation that could not check them has not resolved them. Such a Case is *neither proven*.
 2. **Benign is proven** when its score is **3 or more** *and* its explanation **covers every Medium and High confidence Malicious observation** — each is retracted or covered: a High one only by a `Benign (High)` observation, a Medium or Low one by Benign observations whose weights sum to more than its own. Uncovered Low-confidence Malicious observations never block a Benign verdict; they lower its confidence one level and are listed in the Note as residual observations, which the monitoring watch covers.
 3. **Verdict and confidence:**
 
