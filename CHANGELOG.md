@@ -1,7 +1,7 @@
 ---
 title: Changelog
 type: log
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 license: Apache-2.0
 ---
 
@@ -33,6 +33,10 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes, 04-Playbooks:** a Close is Benign when what explains an alert is an authorization the
+  Case cites, and False Positive otherwise. The covering observation no longer names a condition from the
+  playbook's two lists, which stay as examples of each. An observation that only shows the alerted
+  activity took place confirms the alert, on the Malicious side.
 - **All parts:** a sentence no longer sends the reader to another section for the rule it applies. Where a
   reference stood in for content ("as §1.5 covers an alert", "resolved per §2.4", "preserve per §3.3", "the
   criteria of §1.5"), the content is stated in place: the coverage arithmetic in §2.4, the Investigation

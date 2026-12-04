@@ -2,7 +2,7 @@
 title: Phase 2 - Detection & Analysis
 type: process
 status: development
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 license: Apache-2.0
 ---
 
@@ -143,7 +143,7 @@ There is no separate "priority" axis. Organizations running risk-based alerting 
 
 Triage ends in a decision: **Close** the Case (False Positive, Benign, or Duplicate) or **Promote** it to Investigation. There is no "escalate" outcome: stakeholder notification (§3.2) happens only after Investigation confirms an Incident, and a change of assignee (§2.3) is not a triage outcome.
 
-**Evidence at triage.** Every observation is tagged with a **side** and a **confidence** — `Malicious (High)`, `Benign (Medium)`, … — or left untagged as context (§1.6). The alerts themselves are the first Malicious observations: each independent alert in the Case is tagged `Malicious` at the confidence its tool assigned, or at the level its severity maps to when the tool gives none. Alerts of the same type on the same entity count once. A `Benign (High)` observation is one that **explains** an alert on its own: an approved exception or documented change in the SOC Knowledge Base, an authorized test window covering the host and the time, a known-benign recurrence with the same parameters.
+**Evidence at triage.** Every observation is tagged with a **side** and a **confidence** — `Malicious (High)`, `Benign (Medium)`, … — or left untagged as context (§1.6). The alerts themselves are the first Malicious observations: each independent alert in the Case is tagged `Malicious` at the confidence its tool assigned, or at the level its severity maps to when the tool gives none. Alerts of the same type on the same entity count once. A `Benign (High)` observation is one that **explains** an alert on its own: an approved exception or documented change in the SOC Knowledge Base, an authorized test window covering the host and the time, a known-benign recurrence with the same parameters. An observation that only shows the alerted activity took place explains nothing: it confirms the alert, on the Malicious side.
 
 **What the source already did.** An entity the source blocked, quarantined or removed (§1.1) is **not** an explanation of the Alert. The behavior happened; the source responded to it. So the remediation state never retracts an Observation and never lowers its confidence — it changes what remains to be proven, and it is recorded with every Observation on that entity:
 
@@ -163,12 +163,7 @@ One it runs produces an Observation like any other check, tagged on the evidence
 
 Otherwise promote — including when there is no observation at all: an alert that enrichment could neither explain nor corroborate is an unexplained alert, and Investigation, not Triage, resolves ambiguity. If a required data source was unavailable, that is a Visibility Gap (§1.6), recorded as such.
 
-**Which verdict a Close carries.** Each Benign observation that covers an alert names the playbook condition it matched, from the alert type's two lists ([Playbook Architecture §4](../04-Playbooks/playbook_architecture.md#4-playbook-templates-mandatory-sections)): a **False Positive condition** is activity that is not what the detection's description says it fires on — the detection misfired; a **Benign condition** is that activity, authorized. The observation names the condition; which list it is in decides the verdict:
-
-*   **Benign (`5`)** when the covering observation of the highest confidence names a Benign condition.
-*   **False Positive (`1`)** otherwise: the conditions named are False Positive ones, both kinds are named at the same confidence, or no observation names a condition at all.
-
-The default is False Positive because a detection that fired on activity no named authorization explains needs the tuning ticket. A False Positive raises a `tuning` ticket to Phase 1; a Benign close raises an `exception` ticket — the Knowledge Base entry it proposes, so that the next occurrence is explained by the Knowledge Base itself — unless the statement it rested on is already a Knowledge Base object ([Case Schema §2](../02-Taxonomy/case_schema.md#2-ocsf-fields-used-by-the-framework)). The executor proposes; a person confirms.
+**Which verdict a Close carries.** Benign (`5`) when what explains an alert is an authorization: a statement, which the Case cites, by whoever is accountable for the activity. False Positive (`1`) otherwise: the detection misfired, on activity that is not what its description says it fires on. The playbook's Benign and False Positive conditions are examples of each. A False Positive raises a `tuning` ticket to Phase 1; a Benign close raises an `exception` ticket — the Knowledge Base entry it proposes, so that the next occurrence is explained by the Knowledge Base itself — unless the statement it rested on is already a Knowledge Base object ([Case Schema §2](../02-Taxonomy/case_schema.md#2-ocsf-fields-used-by-the-framework)). The executor proposes; a person confirms.
 
 **Confidence of a Close.** A Close is as sure as its least explained alert: the confidence of the strongest Benign observation covering that alert, raised one level when two or more independent Benign observations at Medium or High cover it.
 
@@ -249,7 +244,7 @@ Every Case has one **assignee** (OCSF `assignee`): the executor responsible for 
 
 ### 2.4 Hypothesis Resolution, Verdict and Confidence
 
-Every observation — an alert, a tagged Triage Note Observation (§1.6) or a query result — carries a **side** and a **confidence**: `Malicious (Low | Medium | High)` or `Benign (Low | Medium | High)`. Playbook query tags MUST use exactly this vocabulary. A Malicious observation SHOULD also carry the tactics and techniques it shows, as an alert carries the ones its detection asserted. The levels are the framework's confidence levels ([Definitions §7](../01-Foundation/definitions.md#7-classification-levels)): **Low** (weight 1) — consistent with the side, explainable otherwise; **Medium** (2) — corroborates the side, not conclusive alone; **High** (3) — sufficient on its own; on the Benign side, an observation that explains the alert.
+Every observation — an alert, a tagged Triage Note Observation (§1.6) or a query result — carries a **side** and a **confidence**: `Malicious (Low | Medium | High)` or `Benign (Low | Medium | High)`. Playbook query tags MUST use exactly this vocabulary. A Malicious observation SHOULD also carry the tactics and techniques it shows, as an alert carries the ones its detection asserted. The levels are the framework's confidence levels ([Definitions §7](../01-Foundation/definitions.md#7-classification-levels)): **Low** (weight 1) — consistent with the side, explainable otherwise; **Medium** (2) — corroborates the side, not conclusive alone; **High** (3) — sufficient on its own; on the Benign side, an observation that explains the alert. An observation that only shows the alerted activity took place confirms the alert, on the Malicious side.
 
 **What carries no weight.** A result that yields no information carries neither side: an indicator no source holds a record of is **context**. This is narrower than "found nothing" — a covered host showing no child process in the window is a scoped negative observation and a real `Benign` observation, because something was learned; a threat-intelligence lookup that knows nothing is not, nor is a search that finds no approval. A check that could not be run at all is a **visibility gap** (§1.6), not an observation. A **remediation the source performed** carries neither side either, at this gate as at triage (§1.5): it is an action the Case records, and the questions it leaves open — how the entity arrived, what ran before it was stopped, whether the same thing is elsewhere — are the ones the validation queries answer.
 
