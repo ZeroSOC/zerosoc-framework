@@ -1,7 +1,7 @@
 ---
 title: <Domain> Triage Playbook
 type: playbook
-last_updated: 2026-09-19
+last_updated: 2026-12-12
 license: Apache-2.0
 domain: <Endpoint | Identity | Network | Cloud | Email | Data | Application | OT/ICS>
 required_data_sources:
@@ -23,6 +23,10 @@ One row per alert type of this domain; each row is the index into a subsection o
 |---|---|---|---|---|
 | <alert type> | <log source> | <tactic(s)> | TXXXX (Name) | IC-NN (Name)\[, IC-MM (Name)\] |
 
+## Common checks
+
+<Where the domain has them: the checks every alert type of this domain shares, numbered and tagged like the per-alert checks. The checks of Detection & Analysis §1.2 and §1.3 are asked on every alert type and are not restated.>
+
 ## Per-Alert Triage
 
 ### <alert type>
@@ -30,5 +34,4 @@ One row per alert type of this domain; each row is the index into a subsection o
 - **Enrich entities:** <the entities in scope, each linked to its enrichment sub-playbook in [99-Shared/](../99-Shared/)>.
 - **Checks:** <numbered; each states the question and what its result is evidence of — `Malicious (Low|Medium|High)` when ..., `Benign (Low|Medium|High)` when ...; a result that bears on neither side is context>.
 - **False Positive conditions:** <activity that is not what the detection looks for, yet triggers it — a heuristic misfire, a parser artifact, a stale rule. Close as False Positive (`verdict_id` 1) with a tuning ticket to Phase 1.>
-- **Benign conditions:** <authorized activity that legitimately matches the detection — an approved change, a sanctioned tool, a documented exception — each one a statement the observation cites, never what the file or the actor is on its own. Close as Benign (`verdict_id` 5), raising an `exception` ticket when the Knowledge Base does not yet hold the exception.>
 - **Candidate Incident Category(ies):** <IC-NN[, IC-MM]>

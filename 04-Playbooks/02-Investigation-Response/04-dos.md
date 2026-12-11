@@ -1,7 +1,7 @@
 ---
 title: 04-Denial of Service Investigation & Response
 type: playbook
-last_updated: 2026-12-02
+last_updated: 2026-12-12
 license: Apache-2.0
 incident_category: IC-04
 mitre_ttps:
@@ -34,7 +34,7 @@ IC-04 is the one Incident Category where the Containment, Eradication and Recove
    * *Query 1:* Does the source distribution show spoofed or botnet-like autonomous-system and geographic spread inconsistent with the service's organic client mix ([Network](../99-Shared/sub_enrichment_network.md))? → `Malicious (Medium)` when the spread is inconsistent with the client mix; `Benign (Medium)` when the sources are the known client networks and geographies, with returning clients among them.
    * *Query 2:* Do the offending requests show a uniform signature — identical URI, user agent or packet structure, SYN-only floods, incomplete handshakes — rather than the session diversity of organic traffic? → `Malicious (Medium)` on a uniform signature; `Benign (Medium)` when sessions are diverse and complete as organic ones do.
    * *Query 3:* Does the surge correlate with a business event, marketing campaign, release or deployment window recorded in the SOC Knowledge Base or the business calendar, or does it trace to a single identified client or partner integration retrying? → `Benign (High)` when the surge traces to one identified integration's retry storm, or a recorded event covers the service and the time and the traffic is organic in shape (Queries 1 and 2) — the explanation of the alert; `Benign (Medium)` when a recorded event covers the time but the traffic shape is not organic — a flood timed to a launch inherits the calendar; `Malicious (Low)` when no event exists and the surge began abruptly at full volume.
-   * *Query 4:* Has a ransom-DoS extortion demand been received through any channel referencing this outage? → `Malicious (High)` on a demand that preceded or predicted the flood; `Malicious (Medium)` on a demand that followed a publicly visible outage — opportunistic demands are sent against outages of internal cause; context when none has been received — most floods carry no demand.
+   * *Query 4:* Has a ransom demand referencing this outage been received, or has a group claimed the attack publicly? → `Malicious (High)` on a demand or claim that preceded or predicted the flood; `Malicious (Medium)` on one that followed a publicly visible outage, since opportunistic demands and claims also follow outages of internal cause; context when there is none.
    * *Query 5:* Is the flood concentrated on a single business-critical or computationally expensive endpoint — login, checkout, search, a specific API — rather than spread undirected across the service? → `Malicious (Medium)` on a concentrated flood; `Benign (Low)` when the load spreads across the service the way organic traffic does.
    * *Query 6:* Is the inbound request rate within its baseline while the degradation traces to an internal cause — a deployment, a saturated dependency, a resource limit? → `Benign (High)` when inbound volume is normal and the internal cause is identified — an availability problem, not an attack; `Malicious (Medium)` when inbound volume is many times the baseline.
 

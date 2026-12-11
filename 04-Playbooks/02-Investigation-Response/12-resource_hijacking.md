@@ -1,7 +1,7 @@
 ---
 title: 12-Resource Hijacking / Cryptojacking Investigation & Response
 type: playbook
-last_updated: 2026-12-02
+last_updated: 2026-12-12
 license: Apache-2.0
 incident_category: IC-12
 mitre_ttps:
@@ -35,12 +35,13 @@ Resource theft is usually the symptom of a credential compromise: the spend anom
    * **Malicious:** an adversary holding stolen credentials, or controlling an exploited workload, is provisioning compute — instances, containers, serverless functions or inference-API capacity — for cryptomining, proxyjacking or LLM-jacking.
    * **Benign:** legitimate autoscaling, a newly sanctioned ML or analytics workload, or a cost anomaly from approved use.
 2. **Validation queries** — each stated as a question; the executor translates it to its query language.
-   * *Query 1:* Who or what created the resources — does the creating principal show a first-time API-call pattern, an unusual geography or ASN, or a dormant key suddenly active ([Identity](../99-Shared/sub_enrichment_identity.md))? → `Malicious (Medium)` when the principal never provisioned compute before, or a dormant key wakes from an unfamiliar location; `Benign (Low)` when the creator is the usual pipeline identity acting from its usual location — a stolen pipeline credential looks the same.
+   * *Query 1:* Who or what created the resources — does the creating principal show a first-time API-call pattern, an unusual geography or ASN, or a dormant key suddenly active ([Identity](../99-Shared/sub_enrichment_identity.md))? → `Malicious (Medium)` when the principal never provisioned compute before, or a dormant key wakes from an unfamiliar location; `Benign (Low)` when the creator is the usual pipeline identity acting from its usual location.
    * *Query 2:* Does the workload connect to known mining-pool or stratum endpoints, run a known miner image or process name, or sustain flat-out CPU or GPU utilization with no application process to account for it ([Network](../99-Shared/sub_enrichment_network.md), [Artifact](../99-Shared/sub_enrichment_artifact.md))? → `Malicious (High)` on a mining-pool destination or a known miner; `Malicious (Medium)` on sustained flat-out utilization the application cannot explain; `Benign (Low)` when the destinations and processes are the approved application's own.
-   * *Query 3:* Does the workload map to an approved project, an existing quota request or a change ticket covering the provisioning — cost-allocation tags, the cloud tagging policy, the SOC Knowledge Base? → `Benign (High)` when an approved project or quota request covers the exact resources and time and Query 2 shows the workload's behavior is the application's own — the explanation of the alert; `Benign (Medium)` on the approval alone, with Query 2 unanswered — a hijacker provisions inside approved projects too; `Malicious (Medium)` when the resources carry no owner, an unfamiliar tag, or a project nobody claims.
-   * *Query 4:* Were new keys, principals, roles, functions or auto-restart mechanisms — scheduled jobs, container restart policies, instance templates, autoscaling groups — created alongside the compute, by the same session? → `Malicious (Medium)` on new principals or persistence created with the compute — routine infrastructure-as-code creates them too; `Malicious (High)` when the new principal is then used from the same session as the provisioning, or is a persistence-only artifact no deployed workload uses; `Benign (Low)` when nothing besides the compute changed.
+   * *Query 3:* Does the workload map to an approved project, an existing quota request or a change ticket covering the provisioning — cost-allocation tags, the cloud tagging policy, the SOC Knowledge Base? → `Benign (High)` when an approved project or quota request covers the exact resources and time and Query 2 shows the workload's behavior is the application's own — the explanation of the alert; `Benign (Medium)` on the approval alone, with Query 2 unanswered; `Malicious (Medium)` when the resources carry no owner, an unfamiliar tag, or a project nobody claims.
+   * *Query 4:* Were new keys, principals, roles, functions or auto-restart mechanisms — scheduled jobs, container restart policies, instance templates, autoscaling groups — created alongside the compute, by the same session? → `Malicious (Medium)` on new principals or persistence created with the compute; `Malicious (High)` when the new principal is then used from the same session as the provisioning, or is a persistence-only artifact no deployed workload uses; `Benign (Low)` when nothing besides the compute changed.
    * *Query 5:* Is there anomalous inference-API token spend from unfamiliar clients, keys or regions — the LLM-jacking variant — and do the prompts belong to the organization's applications? → `Malicious (Medium)` on spend from a client or key with no prior usage, or on prompts unrelated to any application of the organization; `Benign (Low)` when the spend tracks a known client's baseline.
-   * *Query 6:* What else did the principal do in the same session — did it read data, list or read secrets, or enumerate other accounts, regions or subscriptions? → `Malicious (High)` on data access or secret enumeration — and the re-classification trigger below; context when the session is confined to provisioning compute, and the list of accounts and regions it touched scopes the eradication.
+   * *Query 6:* What else did the principal do in the same session — did it read data, list or read secrets, or enumerate other accounts, regions or subscriptions? → `Malicious (High)` on data access or secret enumeration; context when the session is confined to provisioning compute, and the list of accounts and regions it touched scopes the eradication.
+   * *Query 7:* Does billing show the resource's spend in a region or instance family the account does not use? → `Malicious (Medium)`; `Benign (Low)` within the account's forecast.
 
 **Re-classification pivots:** the compromised credential is the real objective, not the resource theft → [IC-06 (Identity & Credential Attack)](06-identity_credential_attack.md); data is accessed alongside the hijacked compute → [IC-11 (Data Breach / Exfiltration)](11-data_breach_exfiltration.md); the entry was an exploited internet-facing application and no compute was provisioned yet → [IC-07 (Web App Exploitation)](07-web_app_exploitation.md).
 
@@ -77,7 +78,7 @@ Once the Malicious hypothesis is proven and the activity reached the environment
 
 ## Hunting Pivots
 
-*   Sweep every account and region for compute created by the same principal, from the same source, or from the same image in the last 30 days — a hijacker rarely stops at one region.
+*   Sweep every account and region for compute created by the same principal, from the same source, or from the same image in the last 30 days.
 *   Sweep egress flows fleet-wide for stratum and mining-pool destinations, and for sustained high utilization on hosts with no matching workload.
 *   Sweep the inference-API logs for keys whose first use is within the last 30 days and whose spend exceeds their baseline.
 

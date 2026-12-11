@@ -2,7 +2,7 @@
 title: ZeroSOC Framework Contributing Guidelines
 type: policy
 status: development
-last_updated: 2026-12-02
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -29,7 +29,7 @@ The [Framework Manifest](01-Foundation/framework_manifest.md) states the princip
 ## 3. Contribution areas
 
 1. **Playbooks** ([Playbook Architecture](04-Playbooks/playbook_architecture.md) is the normative structure):
-   *   **Triage playbooks** (`04-Playbooks/01-Triage/`), by telemetry domain: per alert type, the entities to enrich, the **checks** and what each result is evidence of (tagged), the **False Positive conditions** (the detection misfires) kept apart from the **Benign conditions** (authorized activity), and the candidate categories.
+   *   **Triage playbooks** (`04-Playbooks/01-Triage/`), by telemetry domain: the **common checks** of the domain and, per alert type, the entities to enrich, the **checks** and what each result is evidence of (tagged), the **False Positive conditions** (the detection misfires) and the candidate categories.
    *   **Investigation & Response playbooks** (`04-Playbooks/02-Investigation-Response/`), by Incident Category: the Malicious and Benign hypotheses; validation queries that state **both outcomes** in the observation tags, including at least one query that yields the `Benign (High)` observation explaining the alerts; containment, eradication and recovery, with **requires approval** marked on the eradication and recovery actions that destroy what the organization holds; completion criteria and critical failures.
    *   **Shared enrichment** (`04-Playbooks/99-Shared/`): per-entity enrichment content with a Produces block.
 2. **Taxonomies and vocabulary:** new Alert Types, refinements to Incident Categories, terms in Definitions.

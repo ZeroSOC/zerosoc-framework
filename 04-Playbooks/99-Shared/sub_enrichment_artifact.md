@@ -1,7 +1,7 @@
 ---
 title: Artifact Entity Enrichment
 type: reference
-last_updated: 2026-09-19
+last_updated: 2026-12-12
 license: Apache-2.0
 status: draft
 ---
@@ -16,8 +16,8 @@ Sibling references: [Identity](sub_enrichment_identity.md) · [Asset](sub_enrich
 
 ## Process
 
-- Reconstruct the process lineage in both directions: the ancestors show how the process was started, the child processes show what it went on to do. Intent is read from both, never from the parent alone.
-- Resolve signer/publisher; flag unsigned or anomalously-parented processes, and child processes the binary has no reason to run.
+- Reconstruct the process tree: the ancestors show how the process was started, the children what it went on to do, the siblings what else its parent started. Intent is read from all of them.
+- Resolve each signer or publisher, and enrich every hash, address, domain and file the tree's command lines carry as an entity of its own.
 - Decode/deobfuscate encoded command lines to reveal the underlying action.
 
 ## File
@@ -28,6 +28,6 @@ Sibling references: [Identity](sub_enrichment_identity.md) · [Asset](sub_enrich
 
 ## Produces
 
-- **Process lineage and signer assessment** — reconstructed lineage, ancestors and child processes, plus signer/publisher status, flagging unsigned or anomalously-parented processes and child processes the binary has no reason to run.
+- **Process tree and signer assessment** — ancestors, children and siblings, their signers, and the indicators their command lines carry.
 - **Hash reputation and family attribution** — multi-engine reputation verdict and malware family attribution for the file hash.
 - **Path legitimacy assessment** — whether the file resides in a sanctioned install location or a world-writable/anomalous path.

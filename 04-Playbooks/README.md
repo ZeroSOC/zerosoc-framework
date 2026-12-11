@@ -1,7 +1,7 @@
 ---
 title: Playbook Operating Guide
 type: index
-last_updated: 2026-09-10
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -29,7 +29,7 @@ graph TD
 
 ## Step 1 — Triage: Domain to Triage playbook
 
-Identify the alert's telemetry domain and open its triage playbook. The playbook provides the domain alert catalog and, per alert type, the entities to enrich, the checks and what each result is evidence of, and the False Positive and Benign conditions; the triage *method* it plugs into is [Detection & Analysis §1](../03-Processes/02-detection_and_analysis.md).
+Identify the alert's telemetry domain and open its triage playbook. The playbook provides the domain alert catalog, its common checks and, per alert type, the entities to enrich, the tagged checks and the False Positive conditions; the triage *method* it plugs into is [Detection & Analysis §1](../03-Processes/02-detection_and_analysis.md).
 
 | Telemetry domain | Triage playbook |
 |---|---|

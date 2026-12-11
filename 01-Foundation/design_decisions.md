@@ -2,7 +2,7 @@
 title: Design Decisions
 type: concept
 status: development
-last_updated: 2026-11-18
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -232,3 +232,9 @@ External standards and sources are credited in this registry once, per DD-12.
 - **Rationale:** The handover was a rule on the executor's class, placed inside the process. Scoping the trust placed in an automated executor's verdict is what the grant exists for, so the limit belongs there and the process stays the same for every executor.
 - **Discarded alternatives:** a closure-approval rule in the process for every executor (a person's close would wait for a second signature); no statement at all (leaves an automated wrong closure on a critical entity unguarded); a requirement in place of a recommendation (how far an organization trusts an executor's verdict is its own risk decision).
 - **Revisit:** if QA sampling or the observed recall figures show wrong closures on critical entities at High confidence.
+
+## DD-37: Shared Triage Checks Are Written Once
+
+- **Decision:** A check every alert type needs is written once, in the triage method ([Detection & Analysis §1.2 and §1.3](../03-Processes/02-detection_and_analysis.md#12-multi-vector-context-enrichment)); a check every alert type of one domain shares is written once, in a Common checks section of that domain's playbook; an alert type's subsection holds only what that alert type adds. A triage playbook lists False Positive conditions and no Benign conditions: a record that explains the activity is found by the method's own question. Implemented in [Playbook Architecture §4.1](../04-Playbooks/playbook_architecture.md#41-triage-playbook-01-triage-see-_template).
+- **Rationale:** The same checks were written again in nearly every alert type, in different words and at different confidence levels, so the same evidence was read differently from one alert type to the next.
+- **Discarded alternatives:** a shared triage file read with every domain playbook (a second home for the method); checks per alert type only (the repetition this removes); a Benign conditions list per alert type (it repeated the record question and let a list, where the cited statement belongs, decide the verdict).
