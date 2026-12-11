@@ -1,7 +1,7 @@
 ---
 title: Endpoint Triage Playbook
 type: playbook
-last_updated: 2026-10-16
+last_updated: 2026-12-11
 license: Apache-2.0
 domain: Endpoint
 required_data_sources:
@@ -116,7 +116,7 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 - **Enrich entities:** [Process](../99-Shared/sub_enrichment_artifact.md), [File](../99-Shared/sub_enrichment_artifact.md), [User](../99-Shared/sub_enrichment_identity.md), [Device](../99-Shared/sub_enrichment_asset.md).
 - **Checks:**
-  1. **Mechanism and target.** What was created (Run key, scheduled task, service, WMI event subscription, startup-folder entry) and what does it launch? → `Malicious (Medium)` when the target is an unsigned binary or a script in a world-writable path; `Benign (High)` when the entry matches a sanctioned administrative task recorded in the Knowledge Base — same target, same parameters — the creation is explained; `Benign (Medium)` when it is a signed program in its install location.
+  1. **Mechanism and target.** What was created (Run key, scheduled task, service, WMI event subscription, startup-folder entry) and what does it launch? → `Malicious (Medium)` when the target is an unsigned binary or a script in a world-writable path; otherwise `Benign (High)` when a sanctioned task or an authorized maintenance window in the Knowledge Base covers the host and the time; `Benign (Medium)` when it is a signed program in its install location.
   2. **Creating process.** What created it? → `Benign (High)` when the management platform's deployment record names the host and the package and the entry launches that package's signed binary from its install location — the entry is explained; `Benign (Medium)` when a known installer or the management agent did with no matching record; `Malicious (High)` when a document-spawned process or a script host did.
   3. **Timing correlation.** Was it created right after an execution or download alert on the same host? → `Malicious (Medium)` — the foothold being made durable, but every legitimate installer follows the same sequence, and an installer chain that explains the earlier alert explains this one too; context otherwise.
 - **False Positive conditions:** a detection firing on the autostart entries every installation of a legitimate product creates.

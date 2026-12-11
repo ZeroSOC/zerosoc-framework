@@ -1,7 +1,7 @@
 ---
 title: Changelog
 type: log
-last_updated: 2026-12-03
+last_updated: 2026-12-11
 license: Apache-2.0
 ---
 
@@ -33,6 +33,9 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **04-Playbooks:** a sanctioned task or an authorized maintenance window in the Knowledge Base covering
+  the host and the time explains a persistence entry whose target is not an unsigned binary or a script
+  in a world-writable path. The Knowledge Base no longer has to name the target and its parameters.
 - **03-Processes, 04-Playbooks:** a Close is Benign when what explains an alert is an authorization the
   Case cites, and False Positive otherwise. The covering observation no longer names a condition from the
   playbook's two lists, which stay as examples of each. An observation that only shows the alerted
