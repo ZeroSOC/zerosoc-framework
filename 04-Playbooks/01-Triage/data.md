@@ -51,7 +51,8 @@ These checks apply to DLP violations, mass sensitive-file access and data stagin
 ### Mass sensitive-file access by one principal
 
 - **Enrich entities:** [User](../99-Shared/sub_enrichment_identity.md), [File](../99-Shared/sub_enrichment_artifact.md), [Device](../99-Shared/sub_enrichment_asset.md) (the accessing host).
-- **Checks:** the common checks only.
+- **Checks:**
+  1. **Access client.** Which client made the reads: the sync client, a browser, or an API or script client? → `Malicious (Medium)` on an API or script client the principal has not used before; `Benign (Low)` on the principal's usual sync client or browser.
 - **False Positive conditions:** a threshold that fires on a service account (backup, indexing, classification scanning) that reads files by design; a rule counting file-listing or metadata reads as content access; a stale baseline that no longer reflects the principal's function after a role change; a sync client's first synchronization of a library newly shared with the principal.
 - **Candidate Incident Category(ies):** IC-09 (Insider Threat & Privilege Misuse); IC-11 (Data Breach / Exfiltration) when staging or egress follows.
 
