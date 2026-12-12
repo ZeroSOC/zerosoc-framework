@@ -33,8 +33,8 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
-- **03-Processes:** at both gates, an observation about one device covers no alert or observation on
-  another device.
+- **03-Processes:** at both gates, an observation about one asset or one identity covers nothing on
+  another of its kind.
 - **03-Processes, 01-Foundation, 04-Playbooks:** a record explains an alert only when it names that
   activity on that entity at that time; a record that names another activity, or none, such as a bare
   maintenance window, explains nothing.
