@@ -34,11 +34,11 @@ External standards and sources are credited in this registry once, per DD-12.
 - **Rationale:** One copy of the workflow logic rather than one per playbook.
 - **Discarded alternatives:** monolithic per-incident playbooks (the same workflow duplicated in every file); a per-phase × per-type matrix (~45 fragmented files).
 
-## DD-03: Domain-Oriented Triage, Category-Oriented Investigation
+## DD-03: Domain-Oriented Triage, Category-Oriented Investigation and Response
 
-- **Decision:** Triage playbooks are organized by **telemetry domain**, Investigation & Response playbooks by **Incident Category**. An alert type has exactly one home domain, set by the sensor that raises it and the entity it is about; corroboration from another domain is enrichment. The pivot from domain to category happens at the Triage → Investigation transition. *(Consolidates the former DD-03 and DD-04.)*
-- **Rationale:** Alerts arrive from domain-specific sensors, where the enrichment and the known false-positive heuristics are domain-native. Incidents are defined by business impact instead. One home domain per alert type keeps taxonomy ownership unambiguous.
-- **Discarded alternatives:** every phase by Incident Category (forces a category before classification is established); every phase by domain (misfits response, which is impact-centric); several home domains per alert type (redundant rows, ambiguous ownership).
+- **Decision:** Triage playbooks are organized by **telemetry domain**; investigation and response playbooks by **Incident Category**, in two sets with the same numbering. An alert type has exactly one home domain, set by the sensor that raises it and the entity it is about; corroboration from another domain is enrichment. The pivot from domain to category happens at the Triage → Investigation transition.
+- **Rationale:** Alerts arrive from domain-specific sensors, where the enrichment and the known false-positive heuristics are domain-native. Incidents are defined by business impact instead. Investigation and response run at different moments and change for different reasons, so each set holds only its own phase. One home domain per alert type keeps taxonomy ownership unambiguous.
+- **Discarded alternatives:** every phase by Incident Category (forces a category before classification is established); every phase by domain (misfits response, which is impact-centric); one file per category with an investigation half and a response half (each half repeated what its process holds); response by entity type (splits one Incident's actions across files); several home domains per alert type (redundant rows, ambiguous ownership).
 
 ## DD-05: Severity and Confidence as the Prioritization Axes
 

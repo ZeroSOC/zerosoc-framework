@@ -2,7 +2,7 @@
 title: Incident Categories Taxonomy
 type: concept
 status: development
-last_updated: 2026-09-08
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -10,7 +10,7 @@ license: Apache-2.0
 
 The ZeroSOC Framework classifies incidents using the **Incident Category** as the primary high-level classification to represent Business Impact. At the operational level, "the how" is tracked by mapping multiple **MITRE ATT&CK Tactics and Techniques** directly to these categories.
 
-Alert types propose one or more candidate Incident Categories at triage ([Alert Type Taxonomy](alert_types.md)). Investigation confirms a single category from the adversary's observed objective and impact, and the confirmed category selects the [Investigation & Response playbook](../04-Playbooks/README.md). MITRE ATT&CK / ATLAS technique mappings are carried by the alert types and by each playbook, not repeated here; they are indicative, not exhaustive, because the relation between techniques and categories is intentionally loose — a category is decided by objective and impact, not by technique lookup.
+Alert types propose one or more candidate Incident Categories at triage ([Alert Type Taxonomy](alert_types.md)). Investigation confirms a single category from the adversary's observed objective and impact, and the category selects the [investigation and response playbooks](../04-Playbooks/README.md). MITRE ATT&CK / ATLAS technique mappings are carried by the alert types and by each playbook, not repeated here; they are indicative, not exhaustive, because the relation between techniques and categories is intentionally loose — a category is decided by objective and impact, not by technique lookup.
 
 **Category shape and precedence.** The categories are of three kinds. **Objective** categories name the realized business impact (IC-02, IC-03, IC-04, IC-11, IC-12, IC-13). **Foothold** categories name what the adversary compromised to get in, before any objective is established (IC-01 a person, IC-05 an endpoint, IC-06 an identity, IC-07 an application, IC-08 infrastructure, IC-10 a trusted supplier). The remaining categories are defined by actor or target (IC-09, IC-14, IC-15). A foothold category holds a Case only until the adversary's objective is established; the objective category then supersedes it. An intrusion stopped before any objective is realized keeps its foothold category as its final classification.
 
