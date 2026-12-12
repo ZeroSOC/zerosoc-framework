@@ -2,7 +2,7 @@
 title: Phase 2 - Detection & Analysis
 type: process
 status: development
-last_updated: 2026-12-03
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -90,7 +90,7 @@ What the detection already asserted (§1.1), a novelty it reports included, is r
 **The questions here and in §1.3 are indicative:** the executor asks what this Case turns on. A question the executor needed answered and could not get, such as one about a host no source reaches, is a **visibility gap** (§1.6); an empty answer from such a source carries no weight.
 
 *   **Role.** What is each entity the decision rests on for, how critical is it, and what is it entitled to? → context for severity, impact and the baseline. Asked on every Case; where it cannot be found, record a visibility gap.
-*   **Explanation on record.** Does the [SOC Knowledge Base](../01-Foundation/definitions.md#soc-knowledge-base-soc-kb) or another record explain the activity: an approved exception or change, a deployment, an access request, a maintenance or test window covering the entity and the time, a known-benign recurrence with the same parameters? → `Benign (High)`: the alert is explained. A search that finds none carries no weight.
+*   **Explanation on record.** Does the [SOC Knowledge Base](../01-Foundation/definitions.md#soc-knowledge-base-soc-kb) or another record name this activity on this entity at this time: an approved exception or change, a deployment, an access request, an authorized test, a known-benign recurrence with the same parameters? → `Benign (High)`: the alert is explained. A record of another activity, or of none, explains nothing; a search that finds none carries no weight.
 *   **Threat intelligence.** What do reputation, sample and registration sources record for each indicator, and does an artifact match its published value? → `Malicious (High)` on a known malicious family, several engines agreeing or a mismatch; `Malicious (Low)` on one engine, a newly registered domain or a file hash no source has seen; `Benign (Medium)` on a match; context when no source knows an address or domain. A message and its links may be rendered in an isolated sandbox. What leaves the organization follows the [Data-Handling & OSINT Egress Boundaries](../07-Governance/agentic_guardrails.md).
 
 ### 1.3 Scope & Correlation Analysis
@@ -143,7 +143,7 @@ One it runs produces an Observation like any other check, tagged on the evidence
 **The rule.** Close as False Positive or Benign only when both hold:
 
 1. no Malicious observation exists beyond the alerts themselves. An observation is beyond the alerts when it says something the detections did not: what a check or a query returned; what the alert's own evidence shows on a closer reading — a decoded command line, the process chain it carries; or what two alerts show together — failed sign-ins in one and a successful one in the next, an alert of another Case on the same entity. It cites what it read: the event, the evidence item, each alert. An observation that only repeats what one alert's detection asserted is not beyond that alert, whatever it is tagged; the alert itself is weighed by condition 2;
-2. the Benign observations **cover every alert** in the Case: an alert at High confidence is covered only by a `Benign (High)` observation; an alert at Low or Medium confidence by Benign observations whose weights (Low 1, Medium 2, High 3) sum to more than its own.
+2. the Benign observations **cover every alert** in the Case: an alert at High confidence is covered only by a `Benign (High)` observation; an alert at Low or Medium confidence by Benign observations whose weights (Low 1, Medium 2, High 3) sum to more than its own. An observation about one asset or one identity covers nothing on another of its kind.
 
 Otherwise promote — including when there is no observation at all: an alert that enrichment could neither explain nor corroborate is an unexplained alert, and Investigation, not Triage, resolves ambiguity. If a required data source was unavailable, that is a Visibility Gap (§1.6), recorded as such.
 
@@ -239,7 +239,7 @@ Every observation — an alert, a tagged Triage Note Observation (§1.6) or a qu
 **Resolution.**
 
 1. **Malicious is proven** when the Malicious observations neither retracted nor covered (point 2) score **3 or more**, and at least one of them is an alert at High confidence or an observation **beyond the alerts**: what a check, a query or a closer reading of the evidence returned. An observation that only restates an alert counts as that alert. Alerts at Medium or Low confidence never prove Malicious on their own: they are what triage could not explain, and an investigation that could not check them has not resolved them. Such a Case is *neither proven*.
-2. **Benign is proven** when its score is **3 or more** *and* its explanation **covers every Medium and High confidence Malicious observation** — each is retracted or covered: a High one only by a `Benign (High)` observation, a Medium or Low one by Benign observations whose weights sum to more than its own. Uncovered Low-confidence Malicious observations never block a Benign verdict; they lower its confidence one level and are listed in the Note as residual observations, which the monitoring watch covers.
+2. **Benign is proven** when its score is **3 or more** *and* its explanation **covers every Medium and High confidence Malicious observation** — each is retracted or covered: a High one only by a `Benign (High)` observation, a Medium or Low one by Benign observations whose weights sum to more than its own. An observation about one asset or one identity covers nothing on another of its kind. Uncovered Low-confidence Malicious observations never block a Benign verdict; they lower its confidence one level and are listed in the Note as residual observations, which the monitoring watch covers.
 3. **Verdict and confidence:**
 
 | Outcome | Verdict (`verdict_id`) | Confidence (`confidence_id`) | Next step |

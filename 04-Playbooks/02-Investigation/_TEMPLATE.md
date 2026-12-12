@@ -19,7 +19,7 @@ status: draft
 ## Hypotheses
 
 * **Malicious:** <the adversary narrative this category represents>
-* **Benign:** <the authorized activity that produces the same alerts, naming the records that would explain it: a change an approved ticket or maintenance window covers on this system, a scheduled job, an authorized test>
+* **Benign:** <the authorized activity that produces the same alerts, naming the records that would explain it: a change an approved ticket or maintenance record names for this system, a scheduled job, an authorized test>
 
 ## Validation queries
 
