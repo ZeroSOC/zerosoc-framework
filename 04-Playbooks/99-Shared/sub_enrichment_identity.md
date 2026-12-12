@@ -1,7 +1,7 @@
 ---
 title: Identity Entity Enrichment
 type: reference
-last_updated: 2026-11-12
+last_updated: 2026-12-12
 license: Apache-2.0
 status: draft
 ---
@@ -34,7 +34,6 @@ Sibling references: [Identity](sub_enrichment_identity.md) · [Asset](sub_enrich
 ## Produces
 
 - **Identity context summary** — type, role, department, privilege level, VIP or high-risk flag.
-- **Authorization assessment** — whether the observed action is in scope for this identity and whether an approved exception or change covers it.
-- **Baseline deviation assessment** — which locations, devices, hours or applications in the Case are new for the identity.
+- **Activity summary and baseline deviation assessment** — the sign-ins and operations before and after the alert, and which locations, devices, hours or applications are new for the identity.
 - **Recent-change summary** — credential, MFA, role and consent changes in the days before the alert.
 - **Reach and session inventory** — effective access and active sessions, for scope and containment.

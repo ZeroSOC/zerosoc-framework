@@ -14,5 +14,5 @@ Closes #
 - [ ] Executor and vendor neutrality respected (no brand names in normative text; every step is an action any executor performs)
 - [ ] Structural or schema changes include a Design Decision entry in `01-Foundation/design_decisions.md`
 - [ ] An entry was added to `CHANGELOG.md` under *Unreleased*
-- [ ] **Playbook changes only:** the playbook follows the Architecture templates (tagged checks, False Positive and Benign conditions, both-outcome queries) and a tabletop walkthrough was performed
+- [ ] **Playbook changes only:** the playbook follows the Architecture templates (tagged checks, False Positive conditions, both-outcome queries) and a tabletop walkthrough was performed
 - [ ] No proprietary, commercial or customer-sensitive details anywhere in the change

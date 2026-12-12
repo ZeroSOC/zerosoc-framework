@@ -1,7 +1,7 @@
 ---
 title: Changelog
 type: log
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -33,13 +33,21 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes, 04-Playbooks, 01-Foundation:** a triage check is written once, at the level that
+  shares it (DD-37). Detection & Analysis §1.2 and §1.3 hold the checks every alert type needs (Role,
+  Explanation on record, Threat intelligence, Process tree, Originating process, Source and Target
+  activity, Baseline, Prior Cases, Campaign), each with its readings; a triage playbook opens with the
+  Common checks its domain's alert types share, and an alert type's subsection holds only what it adds.
+  The eight triage playbooks, the template and Playbook Architecture §4.1 follow, and the enrichment
+  sub-playbooks lose what moved into the method. Triage asks only what a specific query answers about
+  the Case's entities: detonating a file, asking a person and open searches move to Investigation.
+  Where an investigation query reads the same evidence as a triage check, it takes the triage reading.
 - **04-Playbooks:** a sanctioned task or an authorized maintenance window in the Knowledge Base covering
   the host and the time explains a persistence entry whose target is not an unsigned binary or a script
   in a world-writable path. The Knowledge Base no longer has to name the target and its parameters.
 - **03-Processes, 04-Playbooks:** a Close is Benign when what explains an alert is an authorization the
   Case cites, and False Positive otherwise. The covering observation no longer names a condition from the
-  playbook's two lists, which stay as examples of each. An observation that only shows the alerted
-  activity took place confirms the alert, on the Malicious side.
+  playbook, whose False Positive conditions stay as examples of a misfire.
 - **All parts:** a sentence no longer sends the reader to another section for the rule it applies. Where a
   reference stood in for content ("as §1.5 covers an alert", "resolved per §2.4", "preserve per §3.3", "the
   criteria of §1.5"), the content is stated in place: the coverage arithmetic in §2.4, the Investigation
@@ -242,6 +250,11 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Removed
 
+- **04-Playbooks:** the Benign conditions of the triage playbooks. A record that explains the activity is
+  found by the method's Explanation on record check, and the Close takes its verdict from the statement
+  it cites.
+  False Positive conditions that described authorized activity, and an inventory designation as a
+  statement, go with them.
 - **01-Foundation, 02-Taxonomy, 07-Governance, 05-Metrics:** the handover and the `handover_reason`
   field (DD-36). No rule makes a Case's assignee a human: any executor may take a Case over, and the
   change of assignee is a lifecycle event. The scope of the autonomy grant takes its place, and the
