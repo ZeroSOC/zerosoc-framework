@@ -39,7 +39,7 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 These checks apply to every alert type of this domain except Unsanctioned SaaS app usage.
 
-1. **Session origin.** Did the activity come from the calling principal's usual device and network, through its usual sign-in or client? → `Malicious (High)` when a workload's credential is used outside the compute it is bound to; `Malicious (Medium)` when it comes from hosting or anonymizing infrastructure, or follows a risky sign-in; `Benign (Low)` when it is the usual device and network, or the workload's own compute.
+1. **Session origin.** Did the activity come from the calling principal's usual device and network, through its usual sign-in or client? → `Malicious (High)` when a workload's credential is used outside the compute it is bound to; `Malicious (Medium)` when it comes from hosting or anonymizing infrastructure, follows a risky sign-in, or uses a scripting or API client the principal has not used before; `Benign (Low)` when it is the usual device and network, or the workload's own compute.
 2. **Actor's credential.** Was the calling principal's credential exposed or changed just before: a key reported leaked, or a key created minutes before the call? → `Malicious (High)`; context otherwise.
 
 ## Per-Alert Triage
@@ -65,7 +65,7 @@ These checks apply to every alert type of this domain except Unsanctioned SaaS a
 
 - **Enrich entities:** [User](../99-Shared/sub_enrichment_identity.md) (accessing principal), [Device](../99-Shared/sub_enrichment_asset.md) (storage resource), [Network observable](../99-Shared/sub_enrichment_network.md) (source IP).
 - **Checks:**
-  1. **Access volume and scope.** Is the principal enumerating or bulk-reading far more objects or containers than its normal pattern, across several sensitive containers? → `Malicious (Medium)` on a volume or scope deviation across sensitive containers; `Benign (Low)` on a modest deviation confined to the principal's usual containers.
+  1. **Container scope.** Do the reads span sensitive containers outside the principal's usual ones? → `Malicious (Medium)` when they span several unrelated sensitive containers; `Benign (Low)` when they stay within its usual containers.
 - **False Positive conditions:** a baseline learned before a workload's legitimate growth; a rule counting the listing calls of a backup or lifecycle job; a log-replication artifact double-counting reads.
 - **Candidate Incident Category(ies):** IC-11 (Data Breach / Exfiltration).
 
@@ -90,7 +90,7 @@ These checks apply to every alert type of this domain except Unsanctioned SaaS a
 
 - **Enrich entities:** [Device](../99-Shared/sub_enrichment_asset.md) (exposed resource), [User](../99-Shared/sub_enrichment_identity.md) (principal who changed the exposure), [Network observable](../99-Shared/sub_enrichment_network.md) (external accessors, if any).
 - **Checks:**
-  1. **Intent.** Do the resource's naming and environment (a production database, a secrets store) indicate it should be private? → `Malicious (Low)` on a mismatch between the resource type and its public state.
+  1. **Intent.** Do the resource's naming and environment (a production database, a secrets store) indicate it should be private? → `Malicious (Low)` on a mismatch between the resource type and its public state; `Benign (Medium)` when the resource is configured to serve public content and holds only web assets.
 - **False Positive conditions:** a posture rule that judges a resource behind a private endpoint or a web application firewall as internet-reachable on its policy text alone; a scan evaluating a stale configuration snapshot; a resource reachable only by the cloud provider's own service.
 - **Candidate Incident Category(ies):** IC-07 (Web App Exploitation) when the exposed resource is an application; IC-11 (Data Breach / Exfiltration) when it holds data that was read.
 

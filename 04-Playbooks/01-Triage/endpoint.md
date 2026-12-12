@@ -49,7 +49,7 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 - **Enrich entities:** [Process](../99-Shared/sub_enrichment_artifact.md), [User](../99-Shared/sub_enrichment_identity.md), [Device](../99-Shared/sub_enrichment_asset.md) ([File](../99-Shared/sub_enrichment_artifact.md) if a script artifact exists).
 - **Checks:**
-  1. **Command-line intent.** Is the command line encoded or obfuscated (Base64 `-enc`, string concatenation, compression)? Decode it and read the decoded command as the process's command. → `Malicious (Low)` for the obfuscation when the decoded command carries no Malicious tag of its own.
+  1. **Command-line intent.** Is the command line encoded or obfuscated (Base64 `-enc`, string concatenation, compression)? Decode it, read the content of any script file it runs, and read both as the process's command. → `Malicious (Low)` for the obfuscation when the decoded command carries no Malicious tag of its own.
 - **False Positive conditions:** a detection firing on obfuscation that a legitimate product's installer or updater uses; an encoded command that decodes to a benign vendor routine.
 - **Candidate Incident Category(ies):** IC-05 (Commodity Malware / Loader).
 
@@ -105,6 +105,7 @@ One row per alert type of this domain; each row is the index into a subsection o
 - **Enrich entities:** [Process](../99-Shared/sub_enrichment_artifact.md), [File](../99-Shared/sub_enrichment_artifact.md), [Device](../99-Shared/sub_enrichment_asset.md), [Network observable](../99-Shared/sub_enrichment_network.md).
 - **Checks:**
   1. **Downloader identity.** What fetched the file? → `Malicious (Medium)` when a system utility not made for downloading did, such as a certificate or transfer-job utility; `Malicious (Low)` when a general-purpose shell or transfer client did; `Benign (Low)` when a browser or a package manager did.
+  2. **Execution.** Was the written file run, and by what? → `Benign (Low)` when the host's telemetry shows it was never run; when it ran, the process tree of that run is read too.
 - **False Positive conditions:** a detection firing on a package manager or a browser download by command-line shape alone; a threat-intelligence indicator naming a legitimate, signed tool that was not run, or ran only clearly benign commands.
 - **Candidate Incident Category(ies):** IC-05 (Commodity Malware / Loader).
 

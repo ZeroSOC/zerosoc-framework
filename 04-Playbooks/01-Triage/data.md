@@ -34,8 +34,8 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 These checks apply to DLP violations, mass sensitive-file access and data staging; the ransom-note type is left out.
 
-1. **Session origin.** Did the activity come from the principal's usual device and network, through its usual sign-in or client? → `Malicious (Medium)` when it comes from hosting or anonymizing infrastructure, or follows a risky sign-in; `Benign (Low)` when it is the usual device and network.
-2. **Data fate.** Where did the data go, in the alerted activity and after it? → `Malicious (High)` when it reached an anonymous file-sharing service, or was deleted at its source after copying; `Malicious (Medium)` when it reached a personal account (a personal tenant of a sanctioned service, webmail, consumer storage), an unmanaged device or removable media; `Malicious (Low)` when it reached another organization's system; `Benign (Medium)` when it reached only internal systems or the organization's own tenant of a service; `Benign (Low)` when the audit covering the principal shows it stayed in place.
+1. **Session origin.** Did the activity come from the principal's usual device and network, through its usual sign-in or client? → `Malicious (Medium)` when it comes from hosting or anonymizing infrastructure, follows a risky sign-in, or uses a scripting or API client the principal has not used before; `Benign (Low)` when it is the usual device and network.
+2. **Data fate.** Where did the data go, in the alerted activity and after it? → `Malicious (High)` when it reached an anonymous file-sharing service, or was deleted at its source after copying; `Malicious (Medium)` when it reached a personal account (a personal tenant of a sanctioned service, webmail, consumer storage), an unmanaged device, removable media, or a public web service the organization has not sanctioned; `Malicious (Low)` when it reached another organization's system; `Benign (Medium)` when it reached only internal systems or the organization's own tenant of a service; `Benign (Low)` when the audit covering the principal shows it stayed in place.
 3. **Departure status.** Is the principal in a notice period or on a leaver list? → context: a recorded departure raises the severity.
 
 ## Per-Alert Triage
@@ -51,8 +51,7 @@ These checks apply to DLP violations, mass sensitive-file access and data stagin
 ### Mass sensitive-file access by one principal
 
 - **Enrich entities:** [User](../99-Shared/sub_enrichment_identity.md), [File](../99-Shared/sub_enrichment_artifact.md), [Device](../99-Shared/sub_enrichment_asset.md) (the accessing host).
-- **Checks:**
-  1. **Access client.** Which client made the reads: the sync client, a browser, or an API or script client? → `Malicious (Medium)` on an API or script client the principal has not used before; `Benign (Low)` on the principal's usual sync client or browser.
+- **Checks:** the common checks; Session origin weighs the client that made the reads.
 - **False Positive conditions:** a threshold that fires on a service account (backup, indexing, classification scanning) that reads files by design; a rule counting file-listing or metadata reads as content access; a stale baseline that no longer reflects the principal's function after a role change; a sync client's first synchronization of a library newly shared with the principal.
 - **Candidate Incident Category(ies):** IC-09 (Insider Threat & Privilege Misuse); IC-11 (Data Breach / Exfiltration) when staging or egress follows.
 
@@ -70,5 +69,6 @@ These checks apply to DLP violations, mass sensitive-file access and data stagin
 - **Enrich entities:** [User](../99-Shared/sub_enrichment_identity.md), [File](../99-Shared/sub_enrichment_artifact.md) (the archive or staged files), [Device](../99-Shared/sub_enrichment_asset.md), [Process](../99-Shared/sub_enrichment_artifact.md) (the archiving process), [Network observable](../99-Shared/sub_enrichment_network.md) (if followed by egress).
 - **Checks:**
   1. **Staging location.** Where is the data being collected? → `Malicious (Medium)` when it is a hidden location or a recycle bin; `Malicious (Low)` when it is a temporary or world-writable location; `Benign (Low)` when it is a designated backup or archive path.
+  2. **Archiver command.** Does the archiving command set a password, split the archive into volumes, or gather files from several unrelated directories or shares? → `Malicious (Medium)` when it does; `Benign (Low)` when it packages one project or directory.
 - **False Positive conditions:** a detection firing on the write pattern of a backup, packaging or compression job; an application's own cache, export or log-rotation archive; a sync client compressing files; a developer build packaging its artifacts.
 - **Candidate Incident Category(ies):** IC-11 (Data Breach / Exfiltration); IC-09 (Insider Threat & Privilege Misuse) when the principal is an insider collecting outside role.

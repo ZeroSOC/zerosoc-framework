@@ -29,7 +29,7 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 ## Common checks
 
-1. **IT-to-OT path.** Which path did the activity take into the OT network? → `Benign (Medium)` through the sanctioned jump host or remote-access broker in the demilitarized zone, with multi-factor authentication; `Malicious (High)` when it crossed directly from the IT network or the internet, through a dual-homed host, or by exploiting a remote service.
+1. **IT-to-OT path.** Which path did the activity take into the OT network? → `Benign (Medium)` through the sanctioned jump host or remote-access broker in the demilitarized zone, with multi-factor authentication; `Malicious (High)` when it crossed directly from the IT network or the internet, through a dual-homed host, through a remote-access tool relaying over the internet, or by exploiting a remote service.
 2. **IT-side precursor.** Did the account or source host show credential theft, malware or lateral movement on the IT side before the activity? → `Malicious (High)` on a traced IT-to-OT pivot; context when none is found. An IT alert already in the Case counts as that alert.
 3. **Process effect.** Did a process variable leave its normal band, or an alarm or trip fire, after the activity? → `Malicious (Medium)` when it did; context when no effect is visible, since replayed values can hide one.
 
@@ -39,8 +39,9 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 - **Enrich entities:** [Device](../99-Shared/sub_enrichment_asset.md) (the controller and the issuing workstation), [User](../99-Shared/sub_enrichment_identity.md) (the issuing engineer or workstation account), [File](../99-Shared/sub_enrichment_artifact.md) (the controller logic file, if a program change).
 - **Checks:**
-  1. **Change content.** What changed: a logic download, a setpoint write, a mode change (run, stop, program), a firmware push? → `Malicious (High)` when the logic adds hooks on inputs, outputs or timers or disables a trip, or the firmware matches no image the controller's maker released; `Malicious (Medium)` when a controller running the process was put in stop or its outputs forced; `Malicious (Low)` when the logic differs from the stored baseline; `Benign (Medium)` when the downloaded logic matches the approved version in the engineering repository.
+  1. **Change content.** What changed: a logic download, a setpoint write, a mode change (run, stop, program), a firmware push? → `Malicious (High)` when the logic adds hooks on inputs, outputs or timers or disables a trip, or the firmware matches no image the controller's maker released; `Malicious (Medium)` when a controller running the process was put in stop or its outputs forced, a setpoint was written outside the process's engineered operating range, or the logic differs from the stored baseline; `Benign (Medium)` when the downloaded logic matches the approved version in the engineering repository.
   2. **Process-safety relevance.** Does the change touch a safety-critical setpoint, an interlock or a safety-instrumented function? → context: a safety-relevant change raises the Case severity whatever explains it.
+  3. **Command path.** Did the write come through the engineering software's own session? → `Malicious (High)` when it came as a raw protocol write the engineering software does not issue; context otherwise.
 - **False Positive conditions:** a baseline learned before a plant change flagging a periodic write the supervisory system performs by design; a parser reading a read request as a write; a diagnostic or keepalive message classified as a command; the passive monitoring tool's own inventory queries.
 - **Candidate Incident Category(ies):** IC-14 (OT/ICS Attack).
 

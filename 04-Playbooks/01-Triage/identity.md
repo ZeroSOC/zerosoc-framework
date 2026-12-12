@@ -34,7 +34,7 @@ One row per alert type of this domain; each row is the index into a subsection o
 
 These checks apply to every alert type; check 2, to a brute force or password spray only when an attempt succeeded.
 
-1. **Session origin.** Did the activity come from the account's usual device and network, through its usual sign-in or client? → `Malicious (Medium)` when it comes from hosting or anonymizing infrastructure, or follows a risky sign-in; `Benign (Low)` when it is the usual device and network, or a recorded corporate egress.
+1. **Session origin.** Did the activity come from the account's usual device and network, through its usual sign-in or client? → `Malicious (Medium)` when it comes from hosting or anonymizing infrastructure, follows a risky sign-in, or uses a scripting or API client the account has not used before; `Benign (Low)` when it is the usual device and network, or a recorded corporate egress.
 2. **Recent changes.** Was a password, authenticator or recovery method reset or registered on the account in the days before the alert, and from where? → `Malicious (High)` when it was registered from the alert's session or source; `Malicious (Medium)` when a reset is followed by the alert's sign-in from an unfamiliar source; context otherwise.
 
 ## Per-Alert Triage
