@@ -33,6 +33,8 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes:** at both gates, an observation about one device covers no alert or observation on
+  another device.
 - **04-Playbooks:** a sanctioned task or an authorized maintenance window in the Knowledge Base covering
   the host and the time explains a persistence entry whose target is not an unsigned binary or a script
   in a world-writable path. The Knowledge Base no longer has to name the target and its parameters.
