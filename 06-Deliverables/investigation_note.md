@@ -1,7 +1,7 @@
 ---
 title: Investigation Note Template
 type: template
-last_updated: 2026-10-23
+last_updated: 2026-12-12
 license: Apache-2.0
 status: draft
 ---
@@ -123,7 +123,7 @@ None. The content inspection triage could not run in-band was available at this 
 
 ### Provenance
 
-*   **Playbook:** [`04-Playbooks/02-Investigation-Response/09-insider_threat.md`](../04-Playbooks/02-Investigation-Response/09-insider_threat.md) (`last_updated: 2026-09-10`).
+*   **Playbook:** [`04-Playbooks/02-Investigation/09-insider_threat.md`](../04-Playbooks/02-Investigation/09-insider_threat.md) (`last_updated: 2026-09-10`).
 *   **Executor:** Agent.
 *   **Capability classes:** Validation query; enrichment (identity directory, content inspection).
 *   **Case:** `CASE-4711`.

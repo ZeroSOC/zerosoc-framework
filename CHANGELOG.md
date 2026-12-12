@@ -33,6 +33,17 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **04-Playbooks, 03-Processes, 01-Foundation:** the Investigation & Response playbooks become two sets
+  by Incident Category (DD-03): investigation playbooks in `02-Investigation/` and response playbooks in
+  `03-Response/`, with the same numbers and file names; the catch-all and IC-05 have no response playbook.
+  An investigation playbook holds its hypotheses and only the queries the common checks and the triage
+  checks do not ask; its Benign hypothesis names the records that would explain the alerts, which the
+  common Explanation on record check looks for. Investigation asks the common checks again, over the
+  whole environment and a longer window. Incident Response §2–§4 hold the actions every category uses
+  and the impact riders the playbooks repeated; a response playbook keeps its category's own actions.
+  The critical failures every playbook repeated are stated once, in Detection & Analysis §2.2 and
+  Incident Response §4. IC-06 gains an on-host credential-theft branch, and IC-02 a containment action
+  that disables the attacker's forwarding and redirection rules.
 - **03-Processes, 04-Playbooks, 01-Foundation:** a triage check is written once, at the level that
   shares it (DD-37). Detection & Analysis §1.2 and §1.3 hold the checks every alert type needs (Role,
   Explanation on record, Threat intelligence, Process tree, Originating process, Source and Target
@@ -250,6 +261,9 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Removed
 
+- **04-Playbooks:** the introduction sentence every playbook repeated, the response opener Playbook
+  Architecture required in fixed words, and the per-file draft banner; each playbook's `status` says it
+  is a draft.
 - **04-Playbooks:** the Benign conditions of the triage playbooks. A record that explains the activity is
   found by the method's Explanation on record check, and the Close takes its verdict from the statement
   it cites.

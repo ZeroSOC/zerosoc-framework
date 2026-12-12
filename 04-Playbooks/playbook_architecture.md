@@ -8,7 +8,7 @@ license: Apache-2.0
 
 # Playbook Architecture
 
-> **Draft.** The playbook module is published for review with the structure below and the first set of triage and Investigation & Response playbooks. The checks, hypotheses and queries in the playbooks are indicative and will grow with adopters' contributions; the structure is what this document fixes.
+> **Draft.** The playbook module is published for review with the structure below and the first set of triage, investigation and response playbooks. The checks, hypotheses and queries in the playbooks are indicative and will grow with adopters' contributions; the structure is what this document fixes.
 
 Traditional SOC playbooks are monolithic per-incident documents that repeat the generic method in every one of them and assume malicious intent the moment an alert fires. The framework separates the two: the **method** is written once in the processes, and the playbooks hold only the **knowledge** specific to an alert type or an Incident Category — what to look at, what each observation is evidence of, what to do once the Incident is confirmed.
 
@@ -29,10 +29,11 @@ The key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT** and **MAY** are
 **Layer 2 — the knowledge ("what"), in this directory**, split by the object each phase works on:
 
 *   **Triage playbooks, by telemetry domain** ([`01-Triage/`](01-Triage/)): Endpoint, Identity, Network, Cloud, Email, Data, Application, OT/ICS. They index the [Alert Type taxonomy](../02-Taxonomy/alert_types.md) and say, per alert type, which entities to enrich, what to check and what each result is evidence of.
-*   **Investigation & Response playbooks, by Incident Category** ([`02-Investigation-Response/`](02-Investigation-Response/)): one per category, plus a catch-all. They hold the Malicious and Benign hypotheses, the validation queries, and the category-specific containment, eradication and recovery actions.
+*   **Investigation playbooks, by Incident Category** ([`02-Investigation/`](02-Investigation/)): one per category, plus a catch-all. They hold the Malicious and Benign hypotheses and the validation queries specific to the category.
+*   **Response playbooks, by Incident Category** ([`03-Response/`](03-Response/)): one per category that has containment, eradication or recovery actions of its own, with the investigation playbook's number and file name.
 *   **Shared sub-playbooks** ([`99-Shared/`](99-Shared/)): per-entity enrichment content — identity, asset, network, artifact, email message — that both layers reference rather than duplicate. They are phase-neutral and named with a `sub_` prefix. Every shared sub-playbook MUST end with a **Produces** block naming its outputs, so that the Notes cite enrichment results by a stable name.
 
-The **domain → Incident Category pivot** connects the two: triage proposes candidate categories, and the Investigation & Response playbook of the candidate takes over through the Triage → Investigation phase transition contract (§5).
+The **domain → Incident Category pivot** connects the two: triage proposes candidate categories, and the investigation playbook of the candidate takes over through the Triage → Investigation phase transition contract (§5).
 
 ## 3. Canonical Homes
 
@@ -43,13 +44,14 @@ Each concept has one home; everything else links to it.
 | Triage method: enrichment, scope, the coverage rule that closes or promotes; Investigation method: verify or retract, score, coverage, verdict and confidence | [Detection & Analysis](../03-Processes/02-detection_and_analysis.md) §1 and §2 |
 | Observation tags — `Malicious (Low\|Medium\|High)`, `Benign (Low\|Medium\|High)` | [Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence) |
 | Classification: severity, confidence, impact | [Detection & Analysis §1.4](../03-Processes/02-detection_and_analysis.md#14-case-classification-severity-confidence--impact); levels in [Definitions §7](../01-Foundation/definitions.md#7-classification-levels) |
-| Containment autonomy: which actions require approval | [Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment) |
-| Approval payload, egress and metering | [Agentic Guardrails](../07-Governance/agentic_guardrails.md) |
+| Response actions every category uses; the critical failures of any investigation and any response | [Incident Response §2–§4](../03-Processes/03-response.md#2-containment); [Detection & Analysis §2.2](../03-Processes/02-detection_and_analysis.md#22-playbook-execution) |
+| Containment autonomy: which actions require approval, and the approval payload | [Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment) |
+| Egress and metering | [Agentic Guardrails](../07-Governance/agentic_guardrails.md) |
 | The Case and its fields | [Case Schema](../02-Taxonomy/case_schema.md) |
 | Playbook structure, routing and the phase transition contracts | this document |
 | Practitioner entry point | [Playbook Operating Guide](README.md) |
 
-Playbooks therefore contain no approval conditions, no autonomy boundaries and no restatement of the resolution rule. The one mark a playbook carries, **requires approval**, is on the eradication and recovery actions that destroy what the organization holds or reset credentials beyond the confirmed scope.
+Playbooks therefore contain no approval conditions, no autonomy boundaries and no restatement of the resolution rule.
 
 ## 4. Playbook Templates (mandatory sections)
 
@@ -67,16 +69,24 @@ Front matter MUST include `title`, `type: playbook`, `last_updated`, `license`, 
 
    Checks and conditions are indicative. The decision — close or promote — is taken on the tagged observations by the triage decision rule, which no playbook restates.
 
-### 4.2 Investigation & Response playbook (`02-Investigation-Response/`, see [_TEMPLATE](02-Investigation-Response/_TEMPLATE.md))
+### 4.2 Investigation playbook (`02-Investigation/`, see [_TEMPLATE](02-Investigation/_TEMPLATE.md))
 
-Front matter MUST include `incident_category`, `mitre_ttps` (indicative), `default_severity`, `required_data_sources` and `status`. Body MUST contain, in order:
+Front matter MUST include `incident_category`, `mitre_ttps` (indicative), `default_severity`, `required_data_sources` and `status`. The playbook holds only what the common checks of [Detection & Analysis §1.2 and §1.3](../03-Processes/02-detection_and_analysis.md#12-multi-vector-context-enrichment) and the triage checks of the alert types that pivot to its category do not ask. Body MUST contain, in order:
 
-1. **Investigation** (MUST) — the **Malicious** and **Benign** hypotheses for the category, and the **validation queries**. Each query is stated as a question the executor translates to its own query language, and names what its outcomes are evidence of, in the tags of Detection & Analysis §2.4: `→ Malicious (High) if <result>; Benign (Low) if <result>`. A query MAY yield context for one of its outcomes. At least one query MUST yield the **`Benign (High)`** observation that explains the alerts when the Benign hypothesis is true: without it the Benign side can never be proven, and the playbook is biased toward promotion. Hypotheses and queries are indicative, not exhaustive; the executor adds the queries the Case calls for and tags them the same way.
-2. **Re-classification pivots** (SHOULD) — the adjacent categories an investigation commonly re-classifies to, per [Detection & Analysis §2.2](../03-Processes/02-detection_and_analysis.md).
-3. **Incident Response** (MUST) — Containment, Eradication, Recovery for the category. The section opens with this rule, in these words: "Containment actions are applied under the autonomy matrix of Incident Response §2.1, which decides from the Case's confidence, the Incident's Impact and the action's own impact whether each requires approval; an eradication or recovery action marked **requires approval** destroys what the organization holds, or resets credentials beyond the confirmed scope." A containment action carries no mark ([Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment)); where its class is not plain from the action, the playbook says what decides its impact.
-4. **Completion Criteria & Critical Failures** (MUST) — *Complete when:* the hypotheses are resolved, the Investigation Note is produced and the phase transition contract (or the closure verdict) is emitted, plus category-specific conditions. *Critical failures:* the category-specific outcomes that void a run regardless of any other quality — a verdict reached without a required query, an action applied without the approval it requires, a closure that leaves a confirmed foothold — consumed by [QA sampling](../07-Governance/agentic_supervision.md) as auto-fail conditions. Numeric scoring is out of scope; it is a platform concern.
+1. **Hypotheses** (MUST) — the **Malicious** and **Benign** hypotheses for the category. The Benign hypothesis names the records that would explain the category's alerts, which the common Explanation on record check looks for.
+2. **Validation queries** (MUST) — each stated as a question the executor translates to its own query language, naming what its outcomes are evidence of in the tags of Detection & Analysis §2.4: `→ Malicious (High) if <result>; Benign (Low) if <result>`. A query MAY yield context for one of its outcomes.
+3. **Re-classification pivots** (SHOULD) — the adjacent categories an investigation commonly re-classifies to.
+4. **Completion Criteria & Critical Failures** (MUST) — the category's own conditions for completion, and the queries a close requires answered.
 5. **Hunting Pivots** (SHOULD) — one to three hunt hypotheses linking the category to the fleet-wide sweeps it suggests, per [Threat Hunting](../03-Processes/02-detection_and_analysis.md#4-threat-hunting).
 6. **References** (SHOULD).
+
+### 4.3 Response playbook (`03-Response/`, see [_TEMPLATE](03-Response/_TEMPLATE.md))
+
+Front matter MUST include `incident_category` and `status`. The playbook holds only the actions the common ones of [Incident Response §2–§4](../03-Processes/03-response.md#2-containment) do not cover. Body MUST contain, in order:
+
+1. **Containment**, **Eradication**, **Recovery** (each where the category has actions of its own). A containment action states how it is reversed and carries no mark; where its impact is not plain from the action, the playbook says what decides it. An eradication or recovery action that destroys what the organization holds, or resets credentials beyond the confirmed scope, is marked **requires approval**.
+2. **Completion Criteria & Critical Failures** (MUST) — the category's own.
+3. **References** (SHOULD).
 
 ## 5. Phase Transition Contracts
 
@@ -94,26 +104,26 @@ The playbooks cover the eight telemetry domains and the fifteen Incident Categor
 | Layer | Unit | Playbook(s) | Status |
 |---|---|---|---|
 | Triage | Endpoint, Identity, Network, Cloud, Email, Data, Application, OT/ICS | `01-Triage/` | draft |
-| Investigation & Response | IC-01 Phishing / Social Engineering | `02-Investigation-Response/01-phishing.md` | draft |
-| Investigation & Response | IC-02 Business Email Compromise | `02-Investigation-Response/02-bec.md` | draft |
-| Investigation & Response | IC-03 Ransomware & Digital Extortion | `02-Investigation-Response/03-ransomware.md` | draft |
-| Investigation & Response | IC-04 Denial of Service | `02-Investigation-Response/04-dos.md` | draft |
-| Investigation & Response | IC-05 Commodity Malware / Loader | `02-Investigation-Response/05-commodity_malware.md` | draft |
-| Investigation & Response | IC-06 Identity & Credential Attack | `02-Investigation-Response/06-identity_credential_attack.md` | draft |
-| Investigation & Response | IC-07 Web App Exploitation | `02-Investigation-Response/07-web_app_exploitation.md` | draft |
-| Investigation & Response | IC-08 Infrastructure Compromise | `02-Investigation-Response/08-infrastructure_compromise.md` | draft |
-| Investigation & Response | IC-09 Insider Threat & Privilege Misuse | `02-Investigation-Response/09-insider_threat.md` | draft |
-| Investigation & Response | IC-10 Supply-Chain Compromise | `02-Investigation-Response/10-supply_chain.md` | draft |
-| Investigation & Response | IC-11 Data Breach / Exfiltration | `02-Investigation-Response/11-data_breach_exfiltration.md` | draft |
-| Investigation & Response | IC-12 Resource Hijacking / Cryptojacking | `02-Investigation-Response/12-resource_hijacking.md` | draft |
-| Investigation & Response | IC-13 Destructive / Wiper Attack | `02-Investigation-Response/13-destructive_wiper.md` | draft |
-| Investigation & Response | IC-14 OT/ICS Attack | `02-Investigation-Response/14-ot_ics.md` | draft |
-| Investigation & Response | IC-15 AI/ML System Attack | `02-Investigation-Response/15-ai_ml_system.md` | draft |
-| Investigation & Response | Catch-all (any category) | `02-Investigation-Response/00-generic.md` | draft |
+| Investigation and response | IC-01 Phishing / Social Engineering | `02-Investigation/01-phishing.md`, `03-Response/01-phishing.md` | draft |
+| Investigation and response | IC-02 Business Email Compromise | `02-Investigation/02-bec.md`, `03-Response/02-bec.md` | draft |
+| Investigation and response | IC-03 Ransomware & Digital Extortion | `02-Investigation/03-ransomware.md`, `03-Response/03-ransomware.md` | draft |
+| Investigation and response | IC-04 Denial of Service | `02-Investigation/04-dos.md`, `03-Response/04-dos.md` | draft |
+| Investigation and response | IC-05 Commodity Malware / Loader | `02-Investigation/05-commodity_malware.md` | draft |
+| Investigation and response | IC-06 Identity & Credential Attack | `02-Investigation/06-identity_credential_attack.md`, `03-Response/06-identity_credential_attack.md` | draft |
+| Investigation and response | IC-07 Web App Exploitation | `02-Investigation/07-web_app_exploitation.md`, `03-Response/07-web_app_exploitation.md` | draft |
+| Investigation and response | IC-08 Infrastructure Compromise | `02-Investigation/08-infrastructure_compromise.md`, `03-Response/08-infrastructure_compromise.md` | draft |
+| Investigation and response | IC-09 Insider Threat & Privilege Misuse | `02-Investigation/09-insider_threat.md`, `03-Response/09-insider_threat.md` | draft |
+| Investigation and response | IC-10 Supply-Chain Compromise | `02-Investigation/10-supply_chain.md`, `03-Response/10-supply_chain.md` | draft |
+| Investigation and response | IC-11 Data Breach / Exfiltration | `02-Investigation/11-data_breach_exfiltration.md`, `03-Response/11-data_breach_exfiltration.md` | draft |
+| Investigation and response | IC-12 Resource Hijacking / Cryptojacking | `02-Investigation/12-resource_hijacking.md`, `03-Response/12-resource_hijacking.md` | draft |
+| Investigation and response | IC-13 Destructive / Wiper Attack | `02-Investigation/13-destructive_wiper.md`, `03-Response/13-destructive_wiper.md` | draft |
+| Investigation and response | IC-14 OT/ICS Attack | `02-Investigation/14-ot_ics.md`, `03-Response/14-ot_ics.md` | draft |
+| Investigation and response | IC-15 AI/ML System Attack | `02-Investigation/15-ai_ml_system.md`, `03-Response/15-ai_ml_system.md` | draft |
+| Investigation and response | Catch-all (any category) | `02-Investigation/00-generic.md` | draft |
 
 ## 7. Execution
 
-The playbooks are Markdown read by whoever executes them: a human analyst opens them, automation and agents load them at runtime. The triage playbook classifies the alert and proposes the candidate categories; the front matter of the Investigation & Response playbook (`incident_category`, `mitre_ttps`) is the deterministic selection key; `required_data_sources` lets the executor detect a **visibility gap** before running. When a required data source is unavailable, the executor MUST record the gap in the Note's Visibility Gaps element ([Detection & Analysis §1.6](../03-Processes/02-detection_and_analysis.md#16-triage-note), [§2.6](../03-Processes/02-detection_and_analysis.md#26-investigation-note-verdict-evidence-record)). Queries are stated as questions; the executor translates them to the query language of its tools, so no playbook carries product-specific query code. Containment actions run under the autonomy matrix, and every response action under the [Agentic Guardrails](../07-Governance/agentic_guardrails.md).
+The playbooks are Markdown read by whoever executes them: a human analyst opens them, automation and agents load them at runtime. The triage playbook classifies the alert and proposes the candidate categories; the `incident_category` front matter of the investigation and response playbooks is the deterministic selection key; `required_data_sources` lets the executor detect a **visibility gap** before running. When a required data source is unavailable, the executor MUST record the gap in the Note's Visibility Gaps element ([Detection & Analysis §1.6](../03-Processes/02-detection_and_analysis.md#16-triage-note), [§2.6](../03-Processes/02-detection_and_analysis.md#26-investigation-note-verdict-evidence-record)). Queries are stated as questions; the executor translates them to the query language of its tools, so no playbook carries product-specific query code. Containment actions run under the autonomy matrix, and every response action under the [Agentic Guardrails](../07-Governance/agentic_guardrails.md).
 
 ## 8. References
 

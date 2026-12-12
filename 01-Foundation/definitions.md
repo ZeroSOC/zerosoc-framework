@@ -160,8 +160,8 @@ Benign activity that correctly did *not* trigger any alarms. (The normal, silent
 ## 4. Playbook & Response Terminology
 
 ### Playbook
-A standardized, structured procedure detailing the analytical, investigative, and response actions for a specific domain or incident category. Playbooks define required telemetry inputs, hypothesis validation queries, containment/eradication procedures, completion criteria, and governance boundaries.
-*   **Context:** ZeroSOC Framework adopts a modular two-layer playbook architecture: **Domain Triage Playbooks** (for front-line alert validation and prioritization) and **Incident Category (IC) Investigation & Response Playbooks** (for concurrent Malicious/Benign hypothesis testing and response).
+A standardized, structured procedure detailing the analytical, investigative, and response actions for a specific domain or incident category. Playbooks define required telemetry inputs, hypothesis validation queries, containment/eradication procedures, and completion criteria.
+*   **Context:** ZeroSOC Framework has three kinds of playbook: **Domain Triage Playbooks** (for front-line alert validation and prioritization), **Investigation Playbooks** by Incident Category (for concurrent Malicious/Benign hypothesis testing) and **Response Playbooks** by Incident Category (for the containment, eradication and recovery actions of that category).
 *   **Terminology Note:** In the broader industry or depending on the specific SOAR vendor, these are often referred to as "Runbooks." To avoid ambiguity, the ZeroSOC Framework exclusively uses the term *Playbook* and intentionally omits the use of the term *Runbook*.
 
 ### Triage
