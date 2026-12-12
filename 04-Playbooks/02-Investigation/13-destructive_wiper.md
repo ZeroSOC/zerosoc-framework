@@ -27,7 +27,7 @@ Wipers often pose as ransomware, and the communications and the recovery depend 
 ## Hypotheses
 
 * **Malicious:** a wiper, a raw-disk overwrite or the mass deletion of systems, volumes or backups aims to leave systems and data unrecoverable, possibly disguised as ransomware and pushed through central deployment infrastructure.
-* **Benign:** a patch or storage-firmware rollout, or a decommissioning, that an approved change or maintenance window covers on these hosts; an administrator's script error; a hardware or filesystem fault the host's own storage error logs record.
+* **Benign:** a patch or storage-firmware rollout, or a decommissioning, that an approved change or maintenance record names for these hosts; an administrator's script error; a hardware or filesystem fault the host's own storage error logs record.
 
 ## Validation queries
 

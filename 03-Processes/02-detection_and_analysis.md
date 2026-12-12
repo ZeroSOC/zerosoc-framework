@@ -2,7 +2,7 @@
 title: Phase 2 - Detection & Analysis
 type: process
 status: development
-last_updated: 2026-12-03
+last_updated: 2026-12-12
 license: Apache-2.0
 ---
 
@@ -90,7 +90,7 @@ What the detection already asserted (§1.1), a novelty it reports included, is r
 **The questions here and in §1.3 are indicative:** the executor asks what this Case turns on. A question the executor needed answered and could not get, such as one about a host no source reaches, is a **visibility gap** (§1.6); an empty answer from such a source carries no weight.
 
 *   **Role.** What is each entity the decision rests on for, how critical is it, and what is it entitled to? → context for severity, impact and the baseline. Asked on every Case; where it cannot be found, record a visibility gap.
-*   **Explanation on record.** Does the [SOC Knowledge Base](../01-Foundation/definitions.md#soc-knowledge-base-soc-kb) or another record explain the activity: an approved exception or change, a deployment, an access request, a maintenance or test window covering the entity and the time, a known-benign recurrence with the same parameters? → `Benign (High)`: the alert is explained. A search that finds none carries no weight.
+*   **Explanation on record.** Does the [SOC Knowledge Base](../01-Foundation/definitions.md#soc-knowledge-base-soc-kb) or another record name this activity on this entity at this time: an approved exception or change, a deployment, an access request, an authorized test, a known-benign recurrence with the same parameters? → `Benign (High)`: the alert is explained. A record of another activity, or of none, explains nothing; a search that finds none carries no weight.
 *   **Threat intelligence.** What do reputation, sample and registration sources record for each indicator, and does an artifact match its published value? → `Malicious (High)` on a known malicious family, several engines agreeing or a mismatch; `Malicious (Low)` on one engine, a newly registered domain or a file hash no source has seen; `Benign (Medium)` on a match; context when no source knows an address or domain. A message and its links may be rendered in an isolated sandbox. What leaves the organization follows the [Data-Handling & OSINT Egress Boundaries](../07-Governance/agentic_guardrails.md).
 
 ### 1.3 Scope & Correlation Analysis

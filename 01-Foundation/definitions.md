@@ -254,7 +254,7 @@ Confidence is the likelihood that the Malicious hypothesis is true. OCSF names t
 |---|---|---|---|---|
 | **1 Low** | 1 | Consistent with its side, explainable otherwise. Three independent Low Observations prove a side. | The verdict rests on Low Observations only. A True Positive at Low is declared; a Benign close at Low carries a monitoring watch and is sampled by QA. | An unsigned process; a sign-in at an unusual hour; a domain registered last week. |
 | **2 Medium** | 2 | Corroborates its side; not conclusive alone. Medium plus Low, or two Medium, prove a side. | The verdict rests on a Medium Observation at best. Sufficient for a verdict. | A scheduled task created shortly before the activity; a consent seen for six colleagues the same morning. |
-| **3 High** | 3 | Sufficient on its own to prove its side. On the Benign side, an Observation that **explains** the alert. | A High Observation carries the verdict. | Multi-engine hash consensus on a known family; a threat-feed C2 destination; an approved exception or authorized test window in the SOC Knowledge Base. |
+| **3 High** | 3 | Sufficient on its own to prove its side. On the Benign side, an Observation that **explains** the alert. | A High Observation carries the verdict. | Multi-engine hash consensus on a known family; a threat-feed C2 destination; an approved exception or authorized test the SOC Knowledge Base records. |
 
 A detection tool's own confidence, or its severity when it gives none, is the confidence of the alert as an Observation. What a confidence level allows without approval is stated in one place, [Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment).
 

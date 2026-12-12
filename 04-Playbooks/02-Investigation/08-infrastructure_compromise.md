@@ -33,7 +33,7 @@ Edge devices rarely carry endpoint telemetry, so device-native and network-side 
 ## Hypotheses
 
 * **Malicious:** an adversary has compromised an edge device or a core infrastructure system, through an exploited vulnerability or stolen administrative credentials, to keep access, to harvest the trust it holds (credentials, directory data, virtual-machine images, backups) or to enroll it as relay infrastructure.
-* **Benign:** a change that an approved ticket or maintenance window covers on this system; a vendor maintenance operation; a scheduled infrastructure job; an administrator working from an unusual path under an approved access request.
+* **Benign:** a change that an approved ticket or maintenance record names for this system; a vendor maintenance operation; a scheduled infrastructure job; an administrator working from an unusual path under an approved access request.
 
 ## Validation queries
 
