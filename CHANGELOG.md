@@ -33,6 +33,8 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes:** at both gates, an observation about one device covers no alert or observation on
+  another device.
 - **04-Playbooks, 03-Processes, 01-Foundation:** the Investigation & Response playbooks become two sets
   by Incident Category (DD-03): investigation playbooks in `02-Investigation/` and response playbooks in
   `03-Response/`, with the same numbers and file names; the catch-all and IC-05 have no response playbook.
