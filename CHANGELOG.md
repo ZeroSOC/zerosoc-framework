@@ -1,7 +1,7 @@
 ---
 title: Changelog
 type: log
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 license: Apache-2.0
 ---
 
@@ -33,6 +33,9 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes:** at both gates, what rests only on alerts an approved exception explains, and on their
+  own evidence, counts as those alerts: a closer reading of the matched alerts' evidence no longer keeps
+  a Case open beside the exception.
 - **03-Processes:** at both gates, an observation about one asset or one identity covers nothing on
   another of its kind.
 - **03-Processes, 01-Foundation, 04-Playbooks:** a record explains an alert only when it names that
