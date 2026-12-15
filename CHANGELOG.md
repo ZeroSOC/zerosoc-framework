@@ -33,6 +33,16 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes, 01-Foundation:** triage and investigation decide the verdict and its confidence with
+  one rule, the sum of the standing observations. Each answer is recorded once: a check or a query whose
+  answer an alert or an earlier observation already gives adds no observation. A covered or retracted
+  Malicious observation leaves the count; the sum is the standing Malicious score minus the Benign score.
+  Above 0 is Malicious, below 0 Benign, 0 neither; a Medium or High Malicious observation that stands
+  blocks a Benign verdict. The confidence is the sum without its sign, capped at High, or, when a
+  standing Medium or High Malicious observation blocks a Benign sum, the weight of those observations
+  minus one. Triage closes when the Case resolves Benign and promotes it otherwise. The proof threshold
+  of 3, the condition that alerts below High confidence never prove Malicious alone, and the one-level
+  confidence steps are removed.
 - **03-Processes:** at both gates, what rests only on alerts an approved exception explains, and on their
   own evidence, counts as those alerts: a closer reading of the matched alerts' evidence no longer keeps
   a Case open beside the exception.

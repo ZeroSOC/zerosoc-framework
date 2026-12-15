@@ -2,7 +2,7 @@
 title: Definitions
 type: concept
 status: development
-last_updated: 2026-12-12
+last_updated: 2026-12-14
 license: Apache-2.0
 ---
 
@@ -70,7 +70,7 @@ An asset or an identity with a **High** requirement on at least one of confident
 ## 2. Detection & Investigation Entities
 
 ### Observation
-A tagged observation about a Case: something the executor asserts, carrying a **side** — Malicious or Benign — and a **confidence**, or carrying neither where it is pure context. The Alerts are the first Observations; every check and every validation query that answers produces one more. Observations are the evidence a verdict rests on: they are scored, they may be **retracted**, and each cites the events it rests on rather than reproducing them ([Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence)).
+A tagged observation about a Case: something the executor asserts, carrying a **side** — Malicious or Benign — and a **confidence**, or carrying neither where it is pure context. The Alerts are the first Observations; every check and every validation query whose answer is new produces one more. Observations are the evidence a verdict rests on: they are scored, they may be **retracted**, and each cites the events it rests on rather than reproducing them ([Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence)).
 *   **Context:** This is the unit hypothesis resolution works on: an Observation is what carries a side and a confidence, what each side's score is computed from, and what a retraction removes. OCSF uses *Finding* for a class of event — a *Detection Finding* is this framework's **Alert**, an *Incident Finding* is its **Case** — so an Observation is finer than either: one entry in a Case's record, of which an Alert is one kind.
 *   **OCSF Mapping:** One [`finding_info`](https://schema.ocsf.io/1.9.0/objects/finding_info) object in the Case's `finding_info_list`, whose `related_events` cite what the Observation rests on:
     *   an **Alert** — a [Detection Finding [2004]](https://schema.ocsf.io/1.9.0/classes/detection_finding)
@@ -248,13 +248,13 @@ Severity estimates the *potential* harm of the observed activity and sets the ur
 | **5 Critical** | Action is required immediately and the scope is broad. | An active or spreading threat, or one against a critical entity on the property it is critical for; response and notification run in parallel with investigation. | Ransomware propagating; domain controller compromise; confirmed exfiltration of regulated data. |
 
 ### Confidence (OCSF `confidence_id`)
-Confidence is the likelihood that the Malicious hypothesis is true. OCSF names the levels without defining them; the framework uses one scale for two things: every **Observation** — an alert, an enrichment result, a query result — is tagged with a side and a confidence (`Malicious (High)`, `Benign (Medium)`, …), and the **Case's** confidence is the highest confidence on the side its verdict rests on ([Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence)), which the executor applies again when an Incident is confirmed ([§2.5](../03-Processes/02-detection_and_analysis.md#25-incident-confirmation)). The levels weigh 1, 2 and 3; a side is proven at 3, with the conditions of [Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence) (Benign must cover the Malicious observations; alerts below High confidence do not prove Malicious alone).
+Confidence is the likelihood that the Malicious hypothesis is true. OCSF names the levels without defining them; the framework uses one scale for two things: every **Observation** — an alert, an enrichment result, a query result — is tagged with a side and a confidence (`Malicious (High)`, `Benign (Medium)`, …), and the **Case's** confidence is the margin by which its verdict's side wins, capped at High ([Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence)), which the executor applies again when an Incident is confirmed ([§2.5](../03-Processes/02-detection_and_analysis.md#25-incident-confirmation)). The levels weigh 1, 2 and 3.
 
 | Level | Weight | An Observation at this level | The Case at this level | Example |
 |---|---|---|---|---|
-| **1 Low** | 1 | Consistent with its side, explainable otherwise. Three independent Low Observations prove a side. | The verdict rests on Low Observations only. A True Positive at Low is declared; a Benign close at Low carries a monitoring watch and is sampled by QA. | An unsigned process; a sign-in at an unusual hour; a domain registered last week. |
-| **2 Medium** | 2 | Corroborates its side; not conclusive alone. Medium plus Low, or two Medium, prove a side. | The verdict rests on a Medium Observation at best. Sufficient for a verdict. | A scheduled task created shortly before the activity; a consent seen for six colleagues the same morning. |
-| **3 High** | 3 | Sufficient on its own to prove its side. On the Benign side, an Observation that **explains** the alert. | A High Observation carries the verdict. | Multi-engine hash consensus on a known family; a threat-feed C2 destination; an approved exception or authorized test the SOC Knowledge Base records. |
+| **1 Low** | 1 | Consistent with its side, explainable otherwise. | Its side wins by 1. A True Positive at Low is declared; a Benign close at Low carries a monitoring watch and is sampled by QA. | An unsigned process; a sign-in at an unusual hour; a domain registered last week. |
+| **2 Medium** | 2 | Corroborates its side; not conclusive alone. | Its side wins by 2. Sufficient for a verdict. | A scheduled task created shortly before the activity; a consent seen for six colleagues the same morning. |
+| **3 High** | 3 | Sufficient on its own to prove its side. On the Benign side, an Observation that **explains** the alert. | Its side wins by 3 or more. | Multi-engine hash consensus on a known family; a threat-feed C2 destination; an approved exception or authorized test the SOC Knowledge Base records. |
 
 A detection tool's own confidence, or its severity when it gives none, is the confidence of the alert as an Observation. What a confidence level allows without approval is stated in one place, [Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment).
 
