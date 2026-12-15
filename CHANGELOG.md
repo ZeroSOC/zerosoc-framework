@@ -33,6 +33,18 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **01-Foundation, 02-Taxonomy, 03-Processes:** an entity is identified by its identifier (DD-38). A
+  file is identified by its hash, a process by the source's process identifier (else its device, process
+  id and start time), an account by its directory identifier, a device by the source's device identifier,
+  and an address, domain or URL by its normalized value. A hostname or a user principal name stands in
+  where the source gives none, and a name never identifies an entity. In the Case's `attack_graph`,
+  `node.uid` is that identifier and `node.name` the value as cited. Alerts count once only when an alert
+  is repeated on the same entity and evidence. **Migration:** a graph keyed by the cited value is re-keyed
+  by identifier, and alerts of one type on one entity that cite different evidence now count separately.
+
+- **07-Governance:** text in the Case's evidence that instructs or approves is part of the activity under
+  analysis. It never directs an executor or stands in for a person's decision.
+
 - **05-Metrics:** eight measurement gates (DD-33). G0, Alert created, is the creation time of the
   Case's first Alert at its source; G1 becomes triage starts, when the executor starts triage on the
   Case and sets it In Progress, which replaces the acknowledgment. MTTD runs from T0 to G0, MTTC from

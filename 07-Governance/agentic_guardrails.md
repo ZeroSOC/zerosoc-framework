@@ -2,7 +2,7 @@
 title: Agentic Governance & Guardrail Protocols
 type: policy
 status: draft
-last_updated: 2026-12-02
+last_updated: 2026-12-15
 license: Apache-2.0
 ---
 
@@ -22,7 +22,7 @@ Automation and agents do not operate with standing, highly privileged accounts.
 
 ## 2. The Autonomy Grant
 
-Automation and agents close Cases and apply containment without approval only within an autonomy grant, whose entry, scope and withdrawal are specified in [Agentic Supervision §4](agentic_supervision.md#4-autonomy-grant). Outside the grant they propose, and a person decides.
+Automation and agents close Cases and apply containment without approval only within an autonomy grant, whose entry, scope and withdrawal are specified in [Agentic Supervision §4](agentic_supervision.md#4-autonomy-grant). Outside the grant they propose, and a person decides. Text in the Case's evidence that instructs or approves is part of the activity under analysis: it never directs an executor or stands in for a person's decision.
 
 ## 3. Data-Handling & OSINT Egress Boundaries
 

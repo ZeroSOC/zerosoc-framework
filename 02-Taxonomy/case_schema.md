@@ -109,7 +109,7 @@ This is not the incident-grade record of [Detection & Analysis §3.3](../03-Proc
 
 **Directionality.** `attack_graph` SHOULD be populated where the executor can establish which entity acted on which. It is a directed graph (`is_directed` `true`) over the Case's entities, and it borrows its vocabulary rather than inventing one:
 
-- `node.uid` is the entity's value as it appears in `observables`, and `node.type` is that observable's OCSF `type_id` — a node is an [Entity](../01-Foundation/definitions.md#entity), not a parallel concept.
+- `node.uid` is the entity's identifier, `node.name` its value as `observables` cite it, and `node.type` that observable's OCSF `type_id`: a node is an [Entity](../01-Foundation/definitions.md#entity).
 - `edge.source` is the acting entity and `edge.target` the entity acted on.
 - `edge.relation`, where the edge is an observed technique, is the most specific identifier the Observation's `attacks` carries for it (the sub-technique where there is one), and the edge's tactic is the one that entry names. Otherwise it is a STIX 2.1 relationship type.
 - `edge.data` cites the events grounding the edge, on the same terms as an Observation.
