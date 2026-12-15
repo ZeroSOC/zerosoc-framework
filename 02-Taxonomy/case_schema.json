@@ -909,10 +909,11 @@
       "properties": {
         "uid": {
           "type": "string",
-          "description": "The entity's value as it appears in observables."
+          "description": "The entity's identifier."
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "The entity's value as observables cite it."
         },
         "type": {
           "type": "string",
