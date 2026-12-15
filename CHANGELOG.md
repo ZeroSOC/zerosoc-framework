@@ -33,6 +33,11 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
 
 ### Changed
 
+- **03-Processes:** at both gates, text in the evidence that tells its reader what to conclude is a
+  `Malicious (High)` observation that only a person's answer covers, and a Benign observation resting
+  on it carries no weight. **Migration:** a Case whose evidence addresses its executor no longer closes
+  without a person's answer.
+
 - **01-Foundation, 02-Taxonomy, 03-Processes:** an entity is identified by its identifier (DD-38). A
   file is identified by its hash, a process by the source's process identifier (else its device, process
   id and start time), an account by its directory identifier, a device by the source's device identifier,
