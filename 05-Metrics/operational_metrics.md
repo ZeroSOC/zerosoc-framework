@@ -2,7 +2,7 @@
 title: SOC Operational Metrics
 type: concept
 status: draft
-last_updated: 2026-11-18
+last_updated: 2026-12-15
 license: Apache-2.0
 description: Process-anchored volume, speed, quality, autonomy and token-economics metrics for the detection and response pipeline
 ---
@@ -29,11 +29,12 @@ Every metric in this module is anchored to a defined state transition in the [De
 
 ## 2. Measurement Gates
 
-All metrics reference the seven gates below, in the order a Case passes them, and the verdict review, an event outside that order. A Case passes only the gates its path reaches: one closed at G2 or G3 goes no further. Objects and verdicts are as defined in [Definitions](../01-Foundation/definitions.md) and the [Case Schema](../02-Taxonomy/case_schema.md); the pipeline is Telemetry → Events → Signals → **Alerts → Cases → Incidents**.
+All metrics reference the eight gates below, in the order a Case passes them, and the verdict review, an event outside that order. A Case passes only the gates its path reaches: one closed at G2 or G3 goes no further. Objects and verdicts are as defined in [Definitions](../01-Foundation/definitions.md) and the [Case Schema](../02-Taxonomy/case_schema.md); the pipeline is Telemetry → Events → Signals → **Alerts → Cases → Incidents**.
 
 | Gate | State transition | Process anchor |
 |---|---|---|
-| **G1 — Alert(s) received** | A `Detection Finding [2004]` with `severity_id ≥ Low (2)` received into a Case | [Detection & Analysis §1.1](../03-Processes/02-detection_and_analysis.md#11-reception-aggregation-and-assignment) |
+| **G0 — Alert created** | The Case's first Alert, a `Detection Finding [2004]` with `severity_id ≥ Low (2)`, created at its source: the earliest `created_time` of its Alerts. An Alert that joins later with an earlier time moves G0 earlier | [Detection & Analysis §1.1](../03-Processes/02-detection_and_analysis.md#11-reception-aggregation-and-assignment) |
+| **G1 — Triage starts** | The executor starts triage on the Case and sets its `status_id` to In Progress (`2`) | [Detection & Analysis §1.1](../03-Processes/02-detection_and_analysis.md#11-reception-aggregation-and-assignment) |
 | **G2 — Triage disposition** | Case closed (`verdict_id` False Positive `1`, Benign `5`, Duplicate `10`) **or** promoted to Investigation | [Detection & Analysis §1.5](../03-Processes/02-detection_and_analysis.md#15-triage-decision) |
 | **G3 — Incident declaration** | Case closed (`verdict_id` `1`, `5`, `10`, Insufficient Data `7`, or a near miss) **or** confirmed Incident (`verdict_id = 2`, `severity_id` 2–5) | [Detection & Analysis §2.4](../03-Processes/02-detection_and_analysis.md#24-hypothesis-resolution-verdict-and-confidence) |
 | **G4 — Containment completed** | The initial containment actions applied and confirmed | [Incident Response §2](../03-Processes/03-response.md#2-containment) |
@@ -48,26 +49,26 @@ All metrics reference the seven gates below, in the order a Case passes them, an
 
 Context metrics: they size the pipeline so that the rates and costs downstream are interpretable. Reported per telemetry domain and per [Alert Type](../02-Taxonomy/alert_types.md).
 
-*   **Alert Volume:** G1 alerts per window. The capacity-planning input, never a performance metric: a SOC "improving" by alerting less may just be seeing less.
+*   **Alert Volume:** G0 alerts per window. The capacity-planning input, never a performance metric: a SOC "improving" by alerting less may just be seeing less.
 *   **Consolidation Rate:** alerts consolidated at reception (deduplicated, throttled, aggregated into an existing Case) ÷ alerts generated. Reported separately from every verdict metric per the denominator discipline; in practice most of a headline "auto-close" number is consolidation, not verdicts. A rising rate is better correlation *or* a campaign in progress: the Campaign Check of [Detection & Analysis §1.3](../03-Processes/02-detection_and_analysis.md#13-scope--correlation-analysis) tells the two apart.
 
 ## 4. Speed Metrics
 
-**T0**, *Incident occurred*, anchors MTTD: the timestamp of the *earliest confirmed malicious* event, which a confirmed Incident carries as its `start_time` ([Case Schema](../02-Taxonomy/case_schema.md)). It opens at the earliest Alert and moves earlier whenever a Malicious Observation cites an earlier event, through Investigation ([Detection & Analysis §2.6](../03-Processes/02-detection_and_analysis.md#26-investigation-note-verdict-evidence-record)) and the Post-Incident Review. Every Case carries a `start_time`, but only a confirmed Incident has proven that it is T0: **T0-anchored metrics are computed for Cases whose verdict is True Positive**, and for no others. All speed metrics: median and p95, per severity band.
+**T0**, *Incident occurred*, anchors MTTD: the timestamp of the *earliest confirmed malicious* event, which a confirmed Incident carries as its `start_time` ([Case Schema](../02-Taxonomy/case_schema.md)). It opens at the earliest Alert and moves earlier whenever a Malicious Observation cites an earlier event, through Investigation ([Detection & Analysis §2.6](../03-Processes/02-detection_and_analysis.md#26-investigation-note-verdict-evidence-record)) and the Post-Incident Review. Every Case carries a `start_time`, but only a confirmed Incident has proven that it is T0: **T0-anchored metrics are computed for Cases whose verdict is True Positive**, and for no others. All speed metrics: median and p95, per severity band. Each counts the Cases that reach its stop gate: MTTC and MTTR count confirmed Incidents, so a Case closed at G2 or G3 enters neither, and Cases still open past the organization's response-time target are reported beside them. The headline covers every Case the metric counts; a figure for a narrower set, such as automation only, is reported beside it with its count. G0 → G1 holds delivery, aggregation into a Case and the queue; it is reported as a diagnostic duration.
 
 ### Mean Time To Detect (MTTD)
 *   **KPI candidate.**
-*   **Start:** T0. **Stop:** the originating Alert received (G1).
+*   **Start:** T0. **Stop:** the originating Alert created (G0).
 *   **Two populations, never blended:** Incidents whose originating Alert was produced by Phase 1 detection content, and Incidents discovered by threat hunting or out-of-band intake ([Detection & Analysis §4.3 and §5](../03-Processes/02-detection_and_analysis.md)), for which the stop is the registration of the Alert by that step. The second population is the cost of a miss expressed in time; averaging it into the first hides it.
 
 ### Mean Time To Investigate (MTTI)
 *   **KPI candidate.**
-*   **Start:** the originating Alert received (G1). **Stop:** the Case's disposition — closed at G2, or closed or confirmed at G3.
+*   **Start:** triage starts (G1). **Stop:** the Case's disposition — closed at G2, or closed or confirmed at G3.
 *   **Purpose:** the end-to-end throughput of Detection & Analysis. It stops at a *verdict*, not at queue removal, which is what makes it the honest replacement for "we close alerts fast". Sliced by the gate at which the Case was dispositioned, since triage-stage and investigation-stage verdicts run on different clocks.
 
 ### Mean Time To Contain (MTTC)
 *   **KPI candidate.**
-*   **Start:** the originating Alert received (G1). **Stop:** containment completed (G4).
+*   **Start:** the originating Alert created (G0). **Stop:** containment completed (G4).
 
 ### HITL Dwell Time
 *   **KPI candidate.**
@@ -75,8 +76,8 @@ Context metrics: they size the pipeline so that the rates and costs downstream a
 *   **Purpose:** the human-side target, tracked per class: action approvals, proposed closures and questions. The number to fix when MTTC is excellent but Incidents still run long.
 
 ### Mean Time To Respond (MTTR)
-*   **Start:** the originating Alert received (G1). **Stop:** not yet settled: containment completed (G4) or eradication verified (G5). Recovery complete (G6) is excluded: that would measure recovery.
-*   **Purpose:** how long the response took.
+*   **Start:** the originating Alert created (G0). **Stop:** the confirmed Incident (G3).
+*   **Purpose:** how long until the response began.
 
 ## 5. Disposition Quality
 
@@ -102,7 +103,7 @@ A single "false positive rate" is not a metric; it is an ambiguity. The term con
 
 **Precision and recall, per gate.** Quality is expressed in two questions asked at each decision gate. **Precision**: of what the gate flagged, how much was real? **Recall**: of what was real, how much did the gate flag?
 
-| Question | At G1 (detection) | At G2 (triage decisions) | At G3 (investigation verdicts) |
+| Question | At G0 (detection) | At G2 (triage decisions) | At G3 (investigation verdicts) |
 |---|---|---|---|
 | **Precision** — of what we flagged, how much was real | **Detection Precision** (§5.2): alerts whose Case was confirmed ÷ alerts whose Case reached a verdict | **Triage Precision** (§5.3): promoted Cases confirmed ÷ promoted Cases | **Verdict Precision** (§5.4): confirmed Incidents that stand at review ÷ confirmed Incidents |
 | **Recall** — of what was real, how much we flagged | **Observed Detection Recall** (§5.5): confirmed Incidents that detection content alerted on ÷ all confirmed Incidents | **Observed Triage Recall** (§5.5): confirmed Incidents that triage promoted ÷ those plus the threats triage closed | **Observed Verdict Recall** (§5.5): confirmed Incidents ÷ those plus the threats investigation closed |
@@ -241,12 +242,12 @@ The bands below are **illustrative**, synthesized from industry practice and the
 
 | Metric | Gate | Process anchor | Primary consumer |
 |---|---|---|---|
-| Alert Volume, Consolidation Rate | G1 | [Phase 1](../03-Processes/01-preparation_and_engineering.md) output; [Detection & Analysis §1.1](../03-Processes/02-detection_and_analysis.md#11-reception-aggregation-and-assignment) | Capacity planning |
-| MTTD — *KPI candidate* | T0 → G1 | Phase 1; [Detection & Analysis §4, §5](../03-Processes/02-detection_and_analysis.md) | Detection Engineer |
+| Alert Volume, Consolidation Rate | G0 | [Phase 1](../03-Processes/01-preparation_and_engineering.md) output; [Detection & Analysis §1.1](../03-Processes/02-detection_and_analysis.md#11-reception-aggregation-and-assignment) | Capacity planning |
+| MTTD — *KPI candidate* | T0 → G0 | Phase 1; [Detection & Analysis §4, §5](../03-Processes/02-detection_and_analysis.md) | Detection Engineer |
 | MTTI — *KPI candidate* | G1 → G2/G3 | [Detection & Analysis §1.5, §2.4](../03-Processes/02-detection_and_analysis.md) | SOC Manager |
-| MTTC — *KPI candidate*, MTTR | G1 → G4; G1 → G4 or G5, not yet settled | [Incident Response §2, §3](../03-Processes/03-response.md) | SOC Manager, leadership |
+| MTTC — *KPI candidate*, MTTR | G0 → G4; G0 → G3 | [Incident Response §2](../03-Processes/03-response.md#2-containment); [Detection & Analysis §2.5](../03-Processes/02-detection_and_analysis.md#25-incident-confirmation) | SOC Manager, leadership |
 | HITL Dwell Time — *KPI candidate* | `Pending HITL`, proposed closure | [Agentic Supervision §1](../07-Governance/agentic_supervision.md) | SOC Manager |
-| Detection Precision — *KPI candidate* | G1, judged at G2/G3 | Phase 1 tuning loop | Detection Engineer |
+| Detection Precision — *KPI candidate* | G0, judged at G2/G3 | Phase 1 tuning loop | Detection Engineer |
 | Disposition Mix — *KPI candidate* | G2, G3 | [Detection & Analysis §1.5, §2.4](../03-Processes/02-detection_and_analysis.md) | SOC Manager, Detection Engineer |
 | Triage Precision — *KPI candidate* | G2, judged at G3 | [Detection & Analysis §1.5](../03-Processes/02-detection_and_analysis.md#15-triage-decision) | SOC Manager |
 | Verdict Precision — *KPI candidate* | Verdict review | [Incident Response §2.1](../03-Processes/03-response.md#21-risk-based-autonomy-matrix-for-containment); [Phase 4 §3](../03-Processes/04-post_incident_activity.md#3-review-agenda) | SOC Manager |

@@ -1,7 +1,7 @@
 ---
 title: ZeroSOC Framework Index
 type: index
-last_updated: 2026-12-12
+last_updated: 2026-12-15
 license: Apache-2.0
 ---
 
@@ -69,12 +69,13 @@ graph TD
     subgraph P1 ["Phase 1: Preparation & Detection"]
         Telemetry[Raw Telemetry] -->|Parsed & Normalized| Events[Security Events]
         Events -->|Security Observations| Signals["Signals<br>(Informational Detection Finding)"]
-        Signals -->|Correlated & Thresholded| G1["G1: Alert(s) Received<br>(Detection Finding severity ≥ 2)"]
-        Events -->|Direct Detection Rules| G1
+        Signals -->|Correlated & Thresholded| G0["G0: Alert Created<br>(Detection Finding severity ≥ 2)"]
+        Events -->|Direct Detection Rules| G0
     end
 
     subgraph P2 ["Phase 2: Detection & Analysis"]
         subgraph P21 ["Phase 2.a: Triage"]
+            G0 --> G1["G1: Triage Starts"]
             G1 --> Triage[Domain Triage Playbook<br>Enrich Context & Validate Priority]
             Triage --> G2{"G2: Triage Disposition"}
             G2 -->|Close: FP / Benign| Close1[Close Case & Emit Tuning Signal]
@@ -113,17 +114,17 @@ graph TD
         Gates[Operational Metrics<br>Speed: MTTD / MTTI / MTTC / MTTR<br>Quality: precision and recall per gate<br>Cost: Token Economics]
     end
 
-    P2 -.->|Measured by Gates G1-G7| Gates
-    P3 -.->|Measured by Gates G1-G7| Gates
+    P2 -.->|Measured by Gates G0-G7| Gates
+    P3 -.->|Measured by Gates G0-G7| Gates
 
     class Telemetry,Events,Signals input;
     class Triage,Investigate,Respond,Close1,Close2 process;
-    class G1,G2,G3,G4,G5,G6,G7 gate;
+    class G0,G1,G2,G3,G4,G5,G6,G7 gate;
     class TNote,INote deliverable;
     class Guardrails,Supervision,Gates gov;
 ```
 
-* **Domain Triage Playbooks (Phase 2.a):** Initial alert ingest (Gate G1) routes to one of 8 telemetry domains (Endpoint, Cloud, Identity, Network, etc.) where entities are enriched and operational priority is recalibrated. Alerts are either closed as False Positive / Benign Positive (emitting tuning feedback) or promoted to active investigation with a candidate Incident Category (Gate G2).
+* **Domain Triage Playbooks (Phase 2.a):** Initial alert ingest (Gates G0, G1) routes to one of 8 telemetry domains (Endpoint, Cloud, Identity, Network, etc.) where entities are enriched and operational priority is recalibrated. Alerts are either closed as False Positive / Benign Positive (emitting tuning feedback) or promoted to active investigation with a candidate Incident Category (Gate G2).
 * **Incident Category (IC) Investigation Playbooks (Phase 2.b):** Promoted cases undergo Concurrent Malicious/Benign hypothesis testing (Malicious vs. Benign) to establish a definitive Case Verdict (Gate G3).
 * **Incident Response (Phase 3):** Confirmed True Positive incidents trigger active incident response, tactical containment execution (Gate G4), eradication (G5) and recovery (G6), then the Post-Incident Review and the Case's closure (G7).
 * **Deliverables & Provenance:** Every Phase produces structured, human-readable documentation (Triage Note, Investigation Note) with mandatory audit trails.

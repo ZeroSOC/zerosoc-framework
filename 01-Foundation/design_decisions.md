@@ -2,7 +2,7 @@
 title: Design Decisions
 type: concept
 status: development
-last_updated: 2026-12-12
+last_updated: 2026-12-15
 license: Apache-2.0
 ---
 
@@ -123,7 +123,7 @@ External standards and sources are credited in this registry once, per DD-12.
 
 ## DD-22: Disposition Quality as Precision and Recall per Gate
 
-- **Decision:** Disposition quality is two questions asked at each decision gate — **precision** (of what the gate flagged, how much was real) and **recall** (of what was real, how much the gate flagged) — named per gate at G1, G2 and G3. Every recall is reported as *Observed*, an estimate bounded by the channels that surface misses. The two are reported together and never averaged into a single accuracy. The former Verdict Overturn Rate is retired. Implemented in [Operational Metrics §5](../05-Metrics/operational_metrics.md).
+- **Decision:** Disposition quality is two questions asked at each decision gate — **precision** (of what the gate flagged, how much was real) and **recall** (of what was real, how much the gate flagged) — named per gate at G0, G2 and G3. Every recall is reported as *Observed*, an estimate bounded by the channels that surface misses. The two are reported together and never averaged into a single accuracy. The former Verdict Overturn Rate is retired. Implemented in [Operational Metrics §5](../05-Metrics/operational_metrics.md).
 - **Rationale:** One vocabulary for the whole quality section. The overturn rate mixed a precision figure and a recall component under one name with two denominators, which invited summing them. Accuracy is rejected because most Cases are noise: a single figure is dominated by correct closes and hides missed threats, the failure the autonomy grant exists to catch.
 - **Discarded alternatives:** keeping the overturn rate as the observable and layering the new names on top (two names for one number); one accuracy or F-score per executor (hides that the two errors cost differently and have different owners).
 - **Revisit:** when recall can be measured against a known denominator through adversary emulation.
@@ -197,12 +197,11 @@ External standards and sources are credited in this registry once, per DD-12.
 - **Discarded alternatives:** NIST SP 800-61r3's occurrences that "imminently" jeopardize an asset (a blocked attempt would be an Incident, and "imminent" has no test); `verdict_id` 8, Security Risk, for exposure without an attack (a further verdict and branch, which OCSF does not define).
 - **Revisit:** if OCSF adds a value that tells a stopped attack from one that reached the environment, or if adopters' Cases show the reach test misclassifies.
 
-## DD-33: Seven Gates From the Alert to the Closed Case
+## DD-33: Eight Gates From the Alert to the Closed Case
 
-- **Decision:** The measurement gates follow a Case in order: G1 Alert(s) received, G2 triage disposition, G3 Incident declaration, G4 containment completed, G5 eradication verified, G6 recovery complete, G7 Case closed. The verdict review is an event outside that order, and the Case's status follows the gates. MTTC runs from G1 to G4. MTTR is Mean Time To Respond and starts at G1. Defined in [Operational Metrics §2](../05-Metrics/operational_metrics.md#2-measurement-gates).
-- **Rationale:** The five earlier gates stopped at containment and counted a verdict review as G5, so nothing marked the end of response, and an implementation could resolve a source's incident while containment still waited for approval. MTTC from G1 measures response speed alone and stays put when the review moves T0 earlier.
-- **Discarded alternatives:** G5 kept as the review, with the new gates after it (mixes positions in the order with a re-examination that can happen at any point); MTTC from T0 (repeats MTTD and changes after the fact); MTTR as Mean Time To Recover (in security operations MTTR most often means Respond).
-- **Revisit:** where MTTR stops, still open on #85: containment completed (G4) or eradication verified (G5).
+- **Decision:** The measurement gates follow a Case in order: G0 Alert created at the source, G1 triage starts, G2 triage disposition, G3 Incident declaration, G4 containment completed, G5 eradication verified, G6 recovery complete, G7 Case closed. The verdict review is an event outside that order, and the Case's status follows the gates. MTTC runs from G0 to G4. MTTR is Mean Time To Respond, from G0 to G3. Defined in [Operational Metrics §2](../05-Metrics/operational_metrics.md#2-measurement-gates).
+- **Rationale:** Without gates past containment nothing marks the end of response, and a source's incident could be resolved while containment waited for approval. Most published definitions start MTTC and MTTR when the alert is created and stop MTTR when response begins. G0 → G1 shows the queue.
+- **Discarded alternatives:** G5 kept as the review, with the new gates after it (mixes positions in the order with a re-examination that can happen at any point); MTTC from T0 (repeats MTTD and changes after the fact); G1 at the Alert's reception (mixes delivery lag into MTTD); MTTR as Mean Time To Recover, or stopping at G4 or G5.
 
 ## DD-34: An Undecided Case Is Held, Never Closed by a Clock
 
