@@ -1,7 +1,7 @@
 ---
 title: Triage Note Template
 type: template
-last_updated: 2026-11-12
+last_updated: 2026-12-14
 license: Apache-2.0
 status: draft
 ---
@@ -24,7 +24,7 @@ The Note renders the account first, then what was decided, then why, then what i
 
 ### Rationale
 
-*One to two sentences, citing the Observations, saying why the decision follows: which alerts the Benign observations cover, or which Malicious observation stands beyond them.*
+*One to two sentences, citing the Observations, saying why the decision follows: which alerts the Benign observations cover, which Malicious observations stand, and the sum.*
 
 ### Observations
 
