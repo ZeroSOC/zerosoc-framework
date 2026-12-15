@@ -2,7 +2,7 @@
 title: Phase 2 - Detection & Analysis
 type: process
 status: development
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 license: Apache-2.0
 ---
 
@@ -18,7 +18,7 @@ The objective of this phase is to rapidly determine whether the activity is a ge
 graph TD
     Start([Alert ingested]) --> Agg[Aggregate related Alerts into a Case]
     OOB[Out-of-band report: user, IT, partner, authority, disclosure] --> Agg
-    Agg --> Ack[Acknowledge the Case: assignee set]
+    Agg --> Ack[Start triage: assignee set]
     Ack --> Cart[Open the domain Triage playbook]
     Cart --> Enrich[Enrich: threat intelligence, asset, identity, SOC Knowledge Base]
     Enrich --> Scope[Scope and correlate: what the entities did, prior Cases, campaign]
@@ -68,7 +68,7 @@ The triage process begins as soon as an Alert is triggered and a Case is opened.
     *   *Active Case Correlation:* The triage system queries the active Cases database. If an open, unresolved Case exists for the same host, identity, IP address or operation, incoming alerts are automatically appended to that existing Case instead of spawning a new one.
     *   *Rate Throttling:* If the same alert type repeatedly triggers from a single source within a sliding window (e.g., 1 hour), the system consolidates them into a single summary signal and suppresses duplicate alerts.
     *   *Shared service identities:* a service identity that acts for every run of a service (the operating system's built-in principals, the cloud provider's own service identities, a service account the SOC Knowledge Base records as shared) is on its own no host, identity or source for either rule: two alerts that share only such an identity are neither appended to one Case nor consolidated, whatever produced them. The identity stays an entity of the Case, enriched and available to investigation. This matters most for throttling, which suppresses: keyed on a shared identity, an alert raised by misuse of it would be absorbed into the Case of a benign run. Misuse spread across several operations is therefore not grouped by correlation; it is left to detection and triage, which look for the identity acting outside its usual pattern.
-3.  **Acknowledgment:** The Analyst (human, automation, or agent — see [Definitions §6](../01-Foundation/definitions.md#6-executors-and-functions)) acknowledges the Case (and its constituent alerts) and shifts its state to `In Progress`.
+3.  **Triage starts:** the Analyst (human, automation, or agent — see [Definitions §6](../01-Foundation/definitions.md#6-executors-and-functions)) starts triage on the Case and sets it `In Progress`.
 4.  **Review the Alert(s):** Read the detection logic and key fields and form a first impression before enrichment — do not skim. Identify what behavior triggered the alert and whether it plainly warrants deeper work, so the steps that follow are directed rather than exploratory. In case multiple alerts are aggregated in a Case by the SecOps tools try to understand the relationships between the alerts and the related entities. A case with multiple alerts of different types and mapping to multiple techniques has a higher probability of representing an incident compared to an alert with a single Low / Medium severity alert.
 5.  **Read what the detection asserts** before enrichment, and record it on the Case ([Case Schema §3](../02-Taxonomy/case_schema.md#3-observations)):
 

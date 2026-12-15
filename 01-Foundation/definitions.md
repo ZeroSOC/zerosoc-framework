@@ -2,7 +2,7 @@
 title: Definitions
 type: concept
 status: development
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 license: Apache-2.0
 ---
 
@@ -226,7 +226,7 @@ A named area of responsibility that any executor class may fulfill. Functions ar
 
 | Function | Responsibility | Primary phases |
 | :--- | :--- | :--- |
-| **Security Analyst** | Own a Case end to end: acknowledge, enrich, scope, prioritize and decide Close-or-Promote; investigate to a verdict, producing the Triage Note and Investigation Note; then contain, eradicate and recover the Incident the Case becomes, and contribute its post-incident review. Referred to as *Analyst* in process and playbook text. | Phase 2, Phase 3, Phase 4 |
+| **Security Analyst** | Own a Case end to end: enrich, scope, prioritize and decide Close-or-Promote; investigate to a verdict, producing the Triage Note and Investigation Note; then contain, eradicate and recover the Incident the Case becomes, and contribute its post-incident review. Referred to as *Analyst* in process and playbook text. | Phase 2, Phase 3, Phase 4 |
 | **Detection Engineer** | Author, test, tune and version-control detection logic (Detection-as-Code), and act on the tuning signals that closed Cases emit. | Phase 1, Phase 4 |
 | **Security Platform Engineer** | Deploy, integrate and maintain the security tooling and telemetry pipelines — SIEM, SOAR, EDR/XDR, log collection — including log-source onboarding and health. Often staffed by the same team as Detection Engineering, with distinct skills; commonly titled *SOC Engineer* or *SIEM Engineer*. | Phase 1 |
 | **Threat Hunter** | Formulate and test hunt hypotheses against telemetry, operationalize threat intelligence, and open Cases for threats that bypassed detection logic. | Phase 2 |
