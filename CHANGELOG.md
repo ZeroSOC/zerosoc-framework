@@ -1,7 +1,7 @@
 ---
 title: Changelog
 type: log
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 license: Apache-2.0
 ---
 
@@ -32,6 +32,14 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
   it; for any other Alert the executor identifies it at reception.
 
 ### Changed
+
+- **05-Metrics:** eight measurement gates (DD-33). G0, Alert created, is the creation time of the
+  Case's first Alert at its source; G1 becomes triage starts, when the executor acknowledges the
+  Case. MTTD runs from T0 to G0, MTTC from G0 to G4 and MTTR from G0 to G3; MTTI still starts at G1.
+  Each speed metric counts the Cases that reach its stop gate, so MTTC and MTTR count confirmed
+  Incidents only, and G0 → G1 is reported as a diagnostic duration. Alert Volume and Detection
+  Precision move to G0. **Migration:** G1 no longer means the Alert received. A figure or event
+  that measured from it now starts at G0, and G1 is raised when triage starts.
 
 - **03-Processes, 01-Foundation:** triage and investigation decide the verdict and its confidence with
   one rule, the sum of the standing observations. Each answer is recorded once: a check or a query whose
