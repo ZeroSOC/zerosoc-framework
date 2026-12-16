@@ -1,7 +1,7 @@
 ---
 title: Changelog
 type: log
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 license: Apache-2.0
 ---
 
@@ -32,6 +32,11 @@ All notable changes to the ZeroSOC Framework are documented in this file. The fo
   it; for any other Alert the executor identifies it at reception.
 
 ### Changed
+
+- **03-Processes:** at both gates, a Benign observation resting only on the alerts and on what the
+  activity wrote (its files, commands, registry values, links, tasks, messages and accounts) carries no
+  weight. **Migration:** an explanation cites the check or the record that explains the alert, beside the
+  evidence items it reads.
 
 - **03-Processes:** at both gates, text in the evidence that tells its reader what to conclude is a
   `Malicious (High)` observation that only a person's answer covers, and a Benign observation resting
